@@ -7,12 +7,30 @@ El tronco aporta la infraestructura común y cada rama resuelve un problema conc
 
 El primer núcleo es un CRM liviano, en `apps/crm`. El detalle está en [RAMAS.md](RAMAS.md).
 
-| Fase | Ramas                                               |
-| ---- | --------------------------------------------------- |
-| 1    | Heimdall (login), Urðr (cuentas), Verðandi (embudo) |
-| 2    | Huginn (registro móvil), Gjallarhorn (alertas)      |
-| 3    | Skuld (pronóstico), Odín (indicadores)              |
-| 4    | Bragi (cotizaciones), Ratatoskr (importación)       |
+| Fase | Ramas                                               | Estado    |
+| ---- | --------------------------------------------------- | --------- |
+| 1    | Heimdall (login), Urðr (cuentas), Verðandi (embudo) | terminada |
+| 2    | Huginn (registro móvil), Gjallarhorn (alertas)      | pendiente |
+| 3    | Skuld (pronóstico), Odín (indicadores)              | pendiente |
+| 4    | Bragi (cotizaciones), Ratatoskr (importación)       | pendiente |
+
+Además, Loki genera datos ficticios para desarrollo y demostraciones.
+
+## En producción
+
+La fase 1 está publicada en (dirección omitida) (Vercel, plan Hobby;
+base de datos y login en Supabase). El acceso está limitado a un único correo. Cómo se
+publicó y qué revisar antes de cargar datos reales: [docs/despliegue.md](docs/despliegue.md).
+
+## Qué hay construido
+
+- **Heimdall:** login con correo y contraseña; solo entra el correo autorizado.
+- **Urðr:** lista de cuentas (quién lleva más tiempo sin contacto, primero), ficha con
+  contactos, actividades y línea de tiempo mezclada con ventas ganadas y perdidas.
+- **Verðandi:** embudo kanban por etapas (arrastrar o "Mover a…"), crear y editar
+  oportunidades, marcar ganada o perdida (con motivo) y reabrir.
+
+El detalle técnico del CRM (rutas, datos, decisiones) está en [apps/crm/README.md](apps/crm/README.md).
 
 ## Cómo correrlo
 
