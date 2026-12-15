@@ -1,14 +1,14 @@
 "use client";
 
 import { useActionState } from "react";
-import { estadoInicial, type EstadoForm } from "../estado";
+import { estadoInicial, type EstadoForm } from "@/lib/estado";
 import {
   AreaTexto,
   Campo,
   ErrorGeneral,
   Seleccion,
   estiloBoton,
-} from "./campo";
+} from "@/componentes/campo";
 
 type Accion = (anterior: EstadoForm, datos: FormData) => Promise<EstadoForm>;
 

@@ -8,38 +8,15 @@ import { obtenerDb } from "@/db/client";
 import { actividades, contactos, cuentas } from "@/db/schema";
 import { requerirUsuario } from "@/modules/heimdall/servidor";
 import { asegurarUsuario } from "@/modules/heimdall/usuarios";
-import { valoresDe, type EstadoForm } from "./estado";
+import {
+  esViolacionDeLlave,
+  exito,
+  fallo,
+  type EstadoForm,
+} from "@/lib/estado";
 import { validarActividad, validarContacto, validarCuenta } from "./validacion";
 
-const fallo = (
-  anterior: EstadoForm,
-  datos: FormData,
-  errores: Record<string, string> = {},
-  error: string | null = null,
-): EstadoForm => ({
-  errores,
-  error,
-  valores: valoresDe(datos),
-  version: anterior.version,
-});
-
-const exito = (anterior: EstadoForm): EstadoForm => ({
-  errores: {},
-  error: null,
-  valores: {},
-  version: anterior.version + 1,
-});
-
 const esUuid = (valor: string) => z.uuid().safeParse(valor).success;
-
-/** Postgres avisa con el código 23503 cuando una llave foránea no se cumple. */
-function esViolacionDeLlave(error: unknown): boolean {
-  for (let actual = error; actual && typeof actual === "object";) {
-    if ((actual as { code?: unknown }).code === "23503") return true;
-    actual = (actual as { cause?: unknown }).cause;
-  }
-  return false;
-}
 
 export async function crearCuenta(
   anterior: EstadoForm,

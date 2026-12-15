@@ -5,8 +5,10 @@ type Props = {
   nombre: string;
   valor: string;
   error?: string;
-  tipo?: "text" | "email" | "tel" | "date";
+  tipo?: "text" | "email" | "tel" | "date" | "number";
   requerido?: boolean;
+  modoEntrada?: "numeric" | "text";
+  marcador?: string;
 };
 
 export function Campo({
@@ -16,6 +18,8 @@ export function Campo({
   error,
   tipo = "text",
   requerido,
+  modoEntrada,
+  marcador,
 }: Props) {
   return (
     <label className="flex flex-col gap-1 text-sm">
@@ -23,6 +27,10 @@ export function Campo({
       <input
         name={nombre}
         type={tipo}
+        inputMode={modoEntrada}
+        placeholder={marcador}
+        min={tipo === "number" ? 0 : undefined}
+        max={tipo === "number" ? 100 : undefined}
         defaultValue={valor}
         required={requerido}
         aria-invalid={error ? true : undefined}

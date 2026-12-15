@@ -16,14 +16,9 @@ export default async function DisenoCrm({
           Yggdrasil
         </Link>
         <nav className="flex flex-1 gap-4">
-          {/* Verðandi (embudo) se activa cuando exista. */}
-          <span
-            aria-disabled="true"
-            title="Próximamente"
-            className="text-zinc-500"
-          >
+          <Link href="/embudo" className="underline-offset-4 hover:underline">
             Embudo
-          </span>
+          </Link>
           <Link href="/cuentas" className="underline-offset-4 hover:underline">
             Cuentas
           </Link>
