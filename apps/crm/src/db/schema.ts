@@ -121,6 +121,8 @@ export const oportunidades = pgTable(
     motivoPerdida: text("motivo_perdida"),
     // Cuándo se ganó o se perdió; vacío mientras está abierta.
     cerradaEn: momento("cerrada_en"),
+    // Desde cuándo está en su etapa actual; se reinicia al cambiar de etapa.
+    etapaDesde: momento("etapa_desde").notNull().defaultNow(),
     duenoId: uuid("dueno_id")
       .notNull()
       .references(() => usuarios.id),

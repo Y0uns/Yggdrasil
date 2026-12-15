@@ -109,13 +109,19 @@ export async function moverEtapa(
   db: Db,
   id: string,
   etapaId: string,
+  ahora = new Date(),
 ): Promise<boolean> {
   if (!esUuid(id) || !esUuid(etapaId)) return false;
   const [etapa] = await db.select().from(etapas).where(eq(etapas.id, etapaId));
   if (!etapa) return false;
   const movidas = await db
     .update(oportunidades)
-    .set({ etapaId: etapa.id, probabilidad: etapa.probabilidad })
+    .set({
+      etapaId: etapa.id,
+      probabilidad: etapa.probabilidad,
+      // Soltarla en la misma etapa no reinicia el conteo de días.
+      etapaDesde: sql`case when ${oportunidades.etapaId} = ${etapa.id} then ${oportunidades.etapaDesde} else ${ahora.toISOString()}::timestamptz end`,
+    })
     .where(and(eq(oportunidades.id, id), eq(oportunidades.estado, "abierta")))
     .returning({ id: oportunidades.id });
   return movidas.length === 1;
@@ -161,7 +167,11 @@ export async function marcarPerdida(
 }
 
 /** Vuelve a abrir una cerrada, en la misma etapa y con la probabilidad de esa etapa. */
-export async function reabrir(db: Db, id: string): Promise<boolean> {
+export async function reabrir(
+  db: Db,
+  id: string,
+  ahora = new Date(),
+): Promise<boolean> {
   if (!esUuid(id)) return false;
   const reabiertas = await db
     .update(oportunidades)
@@ -170,6 +180,7 @@ export async function reabrir(db: Db, id: string): Promise<boolean> {
       probabilidad: sql`(select ${etapas.probabilidad} from ${etapas} where ${etapas.id} = ${oportunidades.etapaId})`,
       motivoPerdida: null,
       cerradaEn: null,
+      etapaDesde: ahora,
     })
     .where(
       and(eq(oportunidades.id, id), sql`${oportunidades.estado} <> 'abierta'`),

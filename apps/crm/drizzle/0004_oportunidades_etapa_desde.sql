@@ -1,0 +1,1 @@
+ALTER TABLE "oportunidades" ADD COLUMN "etapa_desde" timestamp with time zone DEFAULT now() NOT NULL;

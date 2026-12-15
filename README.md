@@ -15,7 +15,7 @@ oportunidades y pronóstico de ventas, pensado para un gerente comercial.
 | Verðandi    | Norna de lo que es             | Los negocios, de etapa en etapa                  | lista     |
 | Loki        | Embaucador que cambia de forma | Inventa clientes ficticios para probar y mostrar | lista     |
 | Huginn      | Cuervo del pensamiento         | Registro rápido de actividades desde el celular  | lista     |
-| Gjallarhorn | Cuerno de alerta               | Avisos: sin contacto, oportunidad estancada      | pendiente |
+| Gjallarhorn | Cuerno de alerta               | Avisos: sin contacto, oportunidad estancada      | lista     |
 | Skuld       | Norna de lo que será           | Pronóstico de ventas contra la meta              | pendiente |
 | Odín        | El que todo lo ve              | Panel de indicadores                             | pendiente |
 | Bragi       | Dios de la palabra             | Cotizaciones y propuestas en PDF                 | pendiente |

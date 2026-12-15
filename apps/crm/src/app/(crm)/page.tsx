@@ -25,6 +25,14 @@ const ACCESOS = [
       "Anota una llamada o reunión en segundos, desde el celular, con la fecha del próximo paso.",
     tono: "hover:border-violeta-claro",
   },
+  {
+    href: "/gjallarhorn",
+    titulo: "Gjallarhorn",
+    epigrafe: "Lo que no puede esperar",
+    descripcion:
+      "Los avisos del día: seguimientos vencidos, cierres atrasados, cuentas sin contacto y negocios estancados.",
+    tono: "hover:border-brasa",
+  },
 ];
 
 export default function Home() {
@@ -38,7 +46,7 @@ export default function Home() {
           El árbol donde se ordenan tus ventas.
         </p>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2">
         {ACCESOS.map((acceso) => (
           <Link
             key={acceso.href}
