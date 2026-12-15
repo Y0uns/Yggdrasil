@@ -24,8 +24,8 @@ export default async function NuevaOportunidad() {
 
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 p-6">
-      <Link href="/embudo" className={volver}>
-        ← Embudo
+      <Link href="/negocios" className={volver}>
+        ← Negocios
       </Link>
       <EncabezadoPagina
         titulo="Nueva oportunidad"

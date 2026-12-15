@@ -12,7 +12,7 @@ oportunidades y pronóstico de ventas, pensado para un gerente comercial.
 | ----------- | ------------------------------ | ------------------------------------------------ | --------- |
 | Heimdall    | Guardián del Bifröst           | Que solo entre quien corresponde                 | lista     |
 | Urðr        | Norna de lo que fue            | La memoria de cada cliente: historial y ventas   | lista     |
-| Verðandi    | Norna de lo que es             | El embudo de ventas, de etapa en etapa           | lista     |
+| Verðandi    | Norna de lo que es             | Los negocios, de etapa en etapa                  | lista     |
 | Loki        | Embaucador que cambia de forma | Inventa clientes ficticios para probar y mostrar | lista     |
 | Huginn      | Cuervo del pensamiento         | Registro rápido de actividades desde el celular  | pendiente |
 | Gjallarhorn | Cuerno de alerta               | Avisos: sin contacto, oportunidad estancada      | pendiente |
@@ -29,7 +29,7 @@ El registro completo está en [RAMAS.md](RAMAS.md) y el glosario de personajes e
 - **Heimdall:** acceso restringido con correo y contraseña.
 - **Urðr:** lista de cuentas, ficha con contactos, actividades y una línea de tiempo que
   mezcla lo conversado con las ventas ganadas y perdidas.
-- **Verðandi:** tablero kanban por etapas, con arrastre, creación y edición de
+- **Verðandi:** tablero kanban de negocios por etapas, con arrastre, creación y edición de
   oportunidades, cierre como ganada o perdida y reapertura.
 - **Identidad "Aurora":** paleta de bosque y noche boreal, tipografía de saga y textos
   con aire de mito, sin símbolos.

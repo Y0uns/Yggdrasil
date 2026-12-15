@@ -2,8 +2,8 @@ import Link from "next/link";
 
 const ACCESOS = [
   {
-    href: "/embudo",
-    titulo: "Embudo",
+    href: "/negocios",
+    titulo: "Negocios",
     epigrafe: "Verðandi, lo que es",
     descripcion:
       "Lo que se está tejiendo ahora: lleva cada oportunidad de etapa en etapa hasta ganarla.",

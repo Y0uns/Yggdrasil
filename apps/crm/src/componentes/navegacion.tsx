@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const ENLACES = [
-  { href: "/embudo", texto: "Embudo" },
+  { href: "/negocios", texto: "Negocios" },
   { href: "/cuentas", texto: "Cuentas" },
 ];
 

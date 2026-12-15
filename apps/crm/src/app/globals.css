@@ -16,7 +16,7 @@
   --color-violeta-claro: #b9a5ee;
   --color-brasa: #f08a6b;
 
-  /* Tono de cada etapa del embudo: barra de color y color de texto. */
+  /* Tono de cada etapa de las etapas: barra de color y color de texto. */
   --color-etapa-1: #3e8f7a;
   --color-etapa-1-texto: #6cc4aa;
   --color-etapa-2: #45b592;

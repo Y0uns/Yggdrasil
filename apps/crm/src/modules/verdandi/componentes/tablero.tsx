@@ -134,7 +134,7 @@ export function Tablero({
                     }`}
                   >
                     <Link
-                      href={`/embudo/${o.id}`}
+                      href={`/negocios/${o.id}`}
                       className="font-medium text-texto underline-offset-4 hover:text-aurora hover:underline"
                     >
                       {o.titulo}

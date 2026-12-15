@@ -1,8 +1,18 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Evita que `next dev` genere AGENTS.md: las instrucciones viven en CLAUDE.md.
   agentRules: false,
+  // La sección se llamaba /embudo: las direcciones antiguas siguen llevando al lugar correcto.
+  async redirects() {
+    return [
+      { source: "/embudo", destination: "/negocios", permanent: true },
+      {
+        source: "/embudo/:ruta*",
+        destination: "/negocios/:ruta*",
+        permanent: true,
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

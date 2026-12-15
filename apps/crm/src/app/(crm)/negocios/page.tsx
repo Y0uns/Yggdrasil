@@ -11,9 +11,9 @@ import {
   listarEmbudo,
 } from "@/modules/verdandi/operaciones";
 
-export const metadata = { title: "Embudo · Yggdrasil CRM" };
+export const metadata = { title: "Negocios · Yggdrasil CRM" };
 
-export default async function Embudo() {
+export default async function Negocios() {
   await requerirUsuario();
   const db = obtenerDb();
   const [columnas, cerradas] = await Promise.all([
@@ -51,11 +51,11 @@ export default async function Embudo() {
   return (
     <main className="mx-auto flex w-full max-w-7xl flex-col gap-8 p-6">
       <EncabezadoPagina
-        titulo="Embudo"
+        titulo="Negocios"
         epigrafe="Verðandi, lo que es"
         descripcion="Lo que se está tejiendo ahora. Arrastra cada oportunidad de etapa en etapa hasta ganarla."
         acciones={
-          <Link href="/embudo/nueva" className={botonPrimario}>
+          <Link href="/negocios/nueva" className={botonPrimario}>
             Nueva oportunidad
           </Link>
         }

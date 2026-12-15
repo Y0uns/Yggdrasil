@@ -24,7 +24,7 @@ import {
 const esUuid = (valor: string) => z.uuid().safeParse(valor).success;
 
 function refrescar() {
-  revalidatePath("/embudo");
+  revalidatePath("/negocios");
   revalidatePath("/cuentas", "layout");
 }
 
@@ -63,7 +63,7 @@ export async function crearOportunidad(
     throw error;
   }
   refrescar();
-  redirect("/embudo");
+  redirect("/negocios");
 }
 
 export async function editarOportunidad(
@@ -106,7 +106,7 @@ export async function editarOportunidad(
     );
   }
   refrescar();
-  redirect("/embudo");
+  redirect("/negocios");
 }
 
 /** Cambia de etapa (arrastrar o "Mover a…"). Devuelve si se pudo, para que la pantalla deshaga el cambio si no. */
@@ -124,7 +124,7 @@ export async function ganarOportunidad(id: string): Promise<void> {
   await requerirUsuario();
   await marcarGanada(obtenerDb(), id);
   refrescar();
-  redirect("/embudo");
+  redirect("/negocios");
 }
 
 export async function perderOportunidad(
@@ -140,12 +140,12 @@ export async function perderOportunidad(
     return fallo(anterior, datos, {}, "Esta oportunidad ya está cerrada.");
   }
   refrescar();
-  redirect("/embudo");
+  redirect("/negocios");
 }
 
 export async function reabrirOportunidad(id: string): Promise<void> {
   await requerirUsuario();
   await reabrir(obtenerDb(), id);
   refrescar();
-  redirect("/embudo");
+  redirect("/negocios");
 }

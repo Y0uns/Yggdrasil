@@ -5,5 +5,5 @@
 | Yggdrasil | El árbol que une los mundos    | El tronco que sostiene todas las ramas |
 | Heimdall  | Guardián que todo lo ve y oye  | Controla quién entra                   |
 | Urðr      | Norna de lo que fue            | Guarda el historial de cada cuenta     |
-| Verðandi  | Norna de lo que es             | Muestra el embudo de hoy               |
+| Verðandi  | Norna de lo que es             | Muestra los negocios de hoy            |
 | Loki      | Embaucador que cambia de forma | Inventa datos ficticios                |

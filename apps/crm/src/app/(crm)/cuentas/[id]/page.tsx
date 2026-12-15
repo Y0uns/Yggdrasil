@@ -139,7 +139,7 @@ export default async function FichaCuenta({
                     className="rounded-xl border border-borde bg-superficie p-3 text-sm"
                   >
                     <Link
-                      href={`/embudo/${o.id}`}
+                      href={`/negocios/${o.id}`}
                       className="block font-medium text-texto underline-offset-4 hover:text-aurora hover:underline"
                     >
                       {o.titulo}

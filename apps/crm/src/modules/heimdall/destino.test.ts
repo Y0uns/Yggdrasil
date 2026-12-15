@@ -5,7 +5,7 @@ describe("destinoSeguro", () => {
   test.each([
     ["/cuentas", "/cuentas"],
     ["/cuentas?pagina=2", "/cuentas?pagina=2"],
-    ["/embudo#etapa", "/embudo#etapa"],
+    ["/negocios#etapa", "/negocios#etapa"],
   ])("acepta la ruta interna %s", (entrada, esperado) => {
     expect(destinoSeguro(entrada)).toBe(esperado);
   });

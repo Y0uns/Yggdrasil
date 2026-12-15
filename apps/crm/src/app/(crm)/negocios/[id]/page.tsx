@@ -31,8 +31,8 @@ export default async function DetalleOportunidad({
 
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 p-6">
-      <Link href="/embudo" className={volver}>
-        ← Embudo
+      <Link href="/negocios" className={volver}>
+        ← Negocios
       </Link>
       <div>
         <h1 className="font-titulo text-4xl font-semibold tracking-wide text-texto">

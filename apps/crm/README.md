@@ -5,5 +5,5 @@ Cada rama del CRM vive como un módulo aislado dentro de `src/modules/`:
 
 - `heimdall`: acceso
 - `urdr`: cuentas, contactos, actividades y línea de tiempo
-- `verdandi`: embudo y oportunidades
+- `verdandi`: negocios y oportunidades
 - `loki`: datos ficticios
