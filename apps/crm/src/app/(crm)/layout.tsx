@@ -8,7 +8,7 @@ export default async function DisenoCrm({
 }: {
   children: React.ReactNode;
 }) {
-  const { correo } = await requerirUsuario();
+  await requerirUsuario();
 
   return (
     <>
@@ -20,7 +20,6 @@ export default async function DisenoCrm({
           Yggdrasil
         </Link>
         <Navegacion />
-        <span className="hidden text-sm text-suave sm:inline">{correo}</span>
         <form action={cerrarSesion}>
           <button
             type="submit"

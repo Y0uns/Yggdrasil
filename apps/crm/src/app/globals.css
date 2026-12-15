@@ -64,3 +64,8 @@ body {
 .cifras {
   font-variant-numeric: tabular-nums;
 }
+
+/* Cormorant usa cifras "de texto" (con alturas desiguales): para montos y totales, cifras alineadas. */
+.font-titulo {
+  font-variant-numeric: lining-nums;
+}
