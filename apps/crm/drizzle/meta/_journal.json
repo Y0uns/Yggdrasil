@@ -15,6 +15,13 @@
       "when": 1797214128211,
       "tag": "0001_etapas",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797356793305,
+      "tag": "0002_cuentas_ficticio",
+      "breakpoints": true
     }
   ]
 }

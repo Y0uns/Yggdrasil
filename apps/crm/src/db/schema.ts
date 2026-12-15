@@ -1,6 +1,7 @@
 import { sql } from "drizzle-orm";
 import {
   bigint,
+  boolean,
   check,
   date,
   foreignKey,
@@ -73,6 +74,8 @@ export const cuentas = pgTable("cuentas", {
   rubro: text("rubro"),
   ciudad: text("ciudad"),
   notas: text("notas"),
+  // Las cuentas inventadas por Loki se marcan para poder borrarlas sin tocar datos reales.
+  ficticio: boolean("ficticio").notNull().default(false),
   duenoId: uuid("dueno_id")
     .notNull()
     .references(() => usuarios.id),

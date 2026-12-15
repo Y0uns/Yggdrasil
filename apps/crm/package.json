@@ -10,9 +10,12 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "drizzle-kit migrate",
+    "loki:sembrar": "tsx src/modules/loki/cli.ts sembrar",
+    "loki:limpiar": "tsx src/modules/loki/cli.ts limpiar"
   },
   "dependencies": {
+    "@faker-js/faker": "^10.6.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
     "drizzle-orm": "0.45.4",
@@ -35,6 +38,7 @@
     "eslint-config-next": "16.5.1",
     "jsdom": "^31.2.0",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
     "typescript": "^5",
     "vitest": "^5.1.2"
   }

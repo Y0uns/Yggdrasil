@@ -1,0 +1,1 @@
+ALTER TABLE "cuentas" ADD COLUMN "ficticio" boolean DEFAULT false NOT NULL;

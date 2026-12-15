@@ -31,3 +31,15 @@ pnpm lint
 pnpm test
 pnpm build
 ```
+
+## Datos ficticios (Loki)
+
+Para desarrollar y mostrar el CRM sin clientes reales, desde `apps/crm`:
+
+```
+pnpm loki:sembrar 12   # reemplaza los datos ficticios por 12 cuentas nuevas
+pnpm loki:limpiar      # borra solo lo ficticio
+```
+
+Loki solo siembra si `apps/crm/.env` tiene `ENTORNO=desarrollo` y la base no tiene cuentas
+reales. Antes de cargar clientes reales, corre `pnpm loki:limpiar`.
