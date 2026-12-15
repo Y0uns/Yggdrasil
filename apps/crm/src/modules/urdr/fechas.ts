@@ -38,3 +38,10 @@ const formatoPesos = new Intl.NumberFormat("es-CL", {
   maximumFractionDigits: 0,
 });
 export const pesos = (monto: number) => formatoPesos.format(monto);
+
+/** Suma días de calendario a un AAAA-MM-DD (sin zonas horarias de por medio). */
+export function sumarDias(dia: string, dias: number): string {
+  const fecha = new Date(`${dia}T12:00:00Z`);
+  fecha.setUTCDate(fecha.getUTCDate() + dias);
+  return fecha.toISOString().slice(0, 10);
+}

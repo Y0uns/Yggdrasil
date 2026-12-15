@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const ENLACES = [
   { href: "/negocios", texto: "Negocios" },
   { href: "/cuentas", texto: "Cuentas" },
+  { href: "/huginn", texto: "Huginn" },
 ];
 
 export function Navegacion() {
@@ -19,7 +20,7 @@ export function Navegacion() {
             key={href}
             href={href}
             aria-current={activo ? "page" : undefined}
-            className={`rounded-lg px-3 py-1.5 text-sm transition ${
+            className={`rounded-lg px-2 py-1.5 text-sm sm:px-3 transition ${
               activo
                 ? "bg-tarjeta text-aurora"
                 : "text-suave hover:bg-superficie hover:text-texto"

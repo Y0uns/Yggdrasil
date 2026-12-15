@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { diasDesde, hoyEnChile, textoHace } from "./fechas";
+import { diasDesde, hoyEnChile, sumarDias, textoHace } from "./fechas";
 
 describe("hoyEnChile", () => {
   test("usa la fecha de Chile, no la de UTC", () => {
@@ -33,5 +33,18 @@ describe("textoHace", () => {
   test("una fecha futura se dice como futura", () => {
     expect(textoHace(-3)).toBe("en 3 días");
     expect(textoHace(-1)).toBe("mañana");
+  });
+});
+
+describe("sumarDias", () => {
+  test("suma días de calendario a un AAAA-MM-DD", () => {
+    expect(sumarDias("2026-12-15", 1)).toBe("2026-12-16");
+    expect(sumarDias("2026-12-15", 7)).toBe("2026-12-22");
+  });
+
+  test("cruza fin de mes y de año, y años bisiestos", () => {
+    expect(sumarDias("2026-12-30", 3)).toBe("2027-01-02");
+    expect(sumarDias("2028-02-28", 1)).toBe("2028-02-29");
+    expect(sumarDias("2027-02-28", 1)).toBe("2027-03-01");
   });
 });

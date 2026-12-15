@@ -7,3 +7,4 @@ Cada rama del CRM vive como un módulo aislado dentro de `src/modules/`:
 - `urdr`: cuentas, contactos, actividades y línea de tiempo
 - `verdandi`: negocios y oportunidades
 - `loki`: datos ficticios
+- `huginn`: registro rápido de actividades desde el celular

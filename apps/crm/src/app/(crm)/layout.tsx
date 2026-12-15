@@ -12,10 +12,10 @@ export default async function DisenoCrm({
 
   return (
     <>
-      <header className="sticky top-0 z-10 flex items-center gap-6 border-b border-borde bg-fondo/85 px-6 py-3 backdrop-blur">
+      <header className="sticky top-0 z-10 flex items-center gap-2 border-b border-borde bg-fondo/85 px-3 py-3 sm:gap-6 sm:px-6 backdrop-blur">
         <Link
           href="/"
-          className="font-titulo text-2xl font-semibold tracking-wide text-texto"
+          className="font-titulo text-xl font-semibold tracking-wide text-texto sm:text-2xl"
         >
           Yggdrasil
         </Link>

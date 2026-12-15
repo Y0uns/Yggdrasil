@@ -17,6 +17,14 @@ const ACCESOS = [
       "La memoria de cada cliente: quién es, qué se habló y qué se vendió.",
     tono: "hover:border-aurora",
   },
+  {
+    href: "/huginn",
+    titulo: "Huginn",
+    epigrafe: "Lo que pasó, antes de que se olvide",
+    descripcion:
+      "Anota una llamada o reunión en segundos, desde el celular, con la fecha del próximo paso.",
+    tono: "hover:border-violeta-claro",
+  },
 ];
 
 export default function Home() {
@@ -30,7 +38,7 @@ export default function Home() {
           El árbol donde se ordenan tus ventas.
         </p>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {ACCESOS.map((acceso) => (
           <Link
             key={acceso.href}
