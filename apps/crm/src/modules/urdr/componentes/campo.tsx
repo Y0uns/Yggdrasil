@@ -75,7 +75,14 @@ export function Seleccion({
   return (
     <label className="flex flex-col gap-1 text-sm">
       {etiqueta}
-      <select name={nombre} defaultValue={valor} className={estiloEntrada}>
+      {/* La clave fuerza a recrear la lista cuando cambia el valor: sin ella, React
+          la devuelve a su opción inicial al terminar el envío y se pierde lo elegido. */}
+      <select
+        key={valor}
+        name={nombre}
+        defaultValue={valor}
+        className={estiloEntrada}
+      >
         {vacio !== undefined && <option value="">{vacio}</option>}
         {opciones.map((opcion) => (
           <option key={opcion.valor} value={opcion.valor}>
