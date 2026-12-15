@@ -119,6 +119,8 @@ export const oportunidades = pgTable(
     fechaCierreEstimada: date("fecha_cierre_estimada"),
     estado: estadoOportunidad("estado").notNull().default("abierta"),
     motivoPerdida: text("motivo_perdida"),
+    // Cuándo se ganó o se perdió; vacío mientras está abierta.
+    cerradaEn: momento("cerrada_en"),
     duenoId: uuid("dueno_id")
       .notNull()
       .references(() => usuarios.id),
@@ -136,6 +138,10 @@ export const oportunidades = pgTable(
     check(
       "oportunidades_probabilidad",
       sql`${t.probabilidad} between 0 and 100`,
+    ),
+    check(
+      "oportunidades_cerrada",
+      sql`(${t.estado} = 'abierta') = (${t.cerradaEn} is null)`,
     ),
     check(
       "oportunidades_ganada",

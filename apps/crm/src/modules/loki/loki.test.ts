@@ -97,6 +97,19 @@ describe("generarDatos", () => {
     }
   });
 
+  test("las oportunidades cerradas traen su fecha de cierre, entre su creación y hoy", () => {
+    for (const o of generar(4, 40).oportunidades) {
+      if (o.estado === "abierta") {
+        expect(o.cerradaEn).toBeNull();
+      } else {
+        expect(o.cerradaEn!.getTime()).toBeGreaterThanOrEqual(
+          o.creadoEn!.getTime(),
+        );
+        expect(o.cerradaEn!.getTime()).toBeLessThanOrEqual(AHORA.getTime());
+      }
+    }
+  });
+
   test("hay oportunidades abiertas con cierre vencido, para probar alertas", () => {
     const vencidas = generar(4, 40).oportunidades.filter(
       (o) =>

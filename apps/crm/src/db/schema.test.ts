@@ -4,6 +4,8 @@ import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
 import { beforeEach, describe, expect, test } from "vitest";
 
+const CIERRE = "2026-12-01T12:00:00Z";
+
 let db: PGlite;
 let dueno: string;
 let etapa: string;
@@ -105,14 +107,18 @@ describe("modelo de datos", () => {
 
   test("una oportunidad perdida exige motivo y probabilidad 0", async () => {
     const c = await cuenta("A");
-    const perdida = { estado: "perdida", probabilidad: 0 };
+    const perdida = {
+      estado: "perdida",
+      probabilidad: 0,
+      cerrada_en: CIERRE,
+    };
     await expect(oportunidad(c, perdida)).rejects.toThrow();
     await expect(
       oportunidad(c, { ...perdida, motivo_perdida: "  " }),
     ).rejects.toThrow();
     await expect(
       oportunidad(c, {
-        estado: "perdida",
+        ...perdida,
         probabilidad: 10,
         motivo_perdida: "Precio",
       }),
@@ -122,10 +128,24 @@ describe("modelo de datos", () => {
 
   test("una oportunidad ganada queda en 100 %", async () => {
     const c = await cuenta("A");
+    const ganada = { estado: "ganada", cerrada_en: CIERRE };
     await expect(
-      oportunidad(c, { estado: "ganada", probabilidad: 75 }),
+      oportunidad(c, { ...ganada, probabilidad: 75 }),
     ).rejects.toThrow();
-    await oportunidad(c, { estado: "ganada", probabilidad: 100 });
+    await oportunidad(c, { ...ganada, probabilidad: 100 });
+  });
+
+  test("la fecha de cierre existe solo en oportunidades ganadas o perdidas", async () => {
+    const c = await cuenta("A");
+    await expect(oportunidad(c, { cerrada_en: CIERRE })).rejects.toThrow();
+    await expect(
+      oportunidad(c, { estado: "ganada", probabilidad: 100 }),
+    ).rejects.toThrow();
+    await oportunidad(c, {
+      estado: "ganada",
+      probabilidad: 100,
+      cerrada_en: CIERRE,
+    });
   });
 
   test("rechaza probabilidad fuera de rango y montos negativos", async () => {

@@ -127,6 +127,7 @@ export function generarDatos(o: OpcionesLoki): DatosLoki {
       const id = f.string.uuid();
       idsOportunidades.push(id);
       const etapa = f.helpers.arrayElement(etapasOrdenadas);
+      const diasDesdeCreacion = f.number.int({ min: 5, max: 200 });
       const suerte = f.number.float();
       const estado =
         suerte < 0.7 ? "abierta" : suerte < 0.85 ? "ganada" : "perdida";
@@ -148,7 +149,12 @@ export function generarDatos(o: OpcionesLoki): DatosLoki {
         motivoPerdida:
           estado === "perdida" ? f.helpers.arrayElement(MOTIVOS_PERDIDA) : null,
         duenoId: o.duenoId,
-        creadoEn: desde(-f.number.int({ min: 5, max: 200 })),
+        creadoEn: desde(-diasDesdeCreacion),
+        // Se cierra en algún momento entre su creación y hoy.
+        cerradaEn:
+          estado === "abierta"
+            ? null
+            : desde(-f.number.int({ min: 0, max: diasDesdeCreacion })),
       });
     }
 
