@@ -7,6 +7,7 @@ import {
   Seleccion,
   estiloBoton,
 } from "@/componentes/campo";
+import { entrada } from "@/componentes/estilos";
 import { estadoInicial, type EstadoForm } from "@/lib/estado";
 
 type Accion = (anterior: EstadoForm, datos: FormData) => Promise<EstadoForm>;
@@ -44,7 +45,7 @@ export function FormularioOportunidad({
   return (
     <form action={enviar} className="flex max-w-xl flex-col gap-4">
       {nueva && (
-        <label className="flex flex-col gap-1 text-sm">
+        <label className="flex flex-col gap-1 text-sm text-suave">
           {/* Sin "value" y con "key": al fallar un envío React reinicia el formulario, y una lista controlada volvería a "Elige una empresa". */}
           Empresa
           <select
@@ -53,7 +54,7 @@ export function FormularioOportunidad({
             defaultValue={cuentaId}
             onChange={(e) => setCuentaId(e.target.value)}
             aria-invalid={estado.errores.cuentaId ? true : undefined}
-            className="w-full rounded border border-zinc-300 px-3 py-2"
+            className={entrada}
           >
             <option value="">Elige una empresa</option>
             {nueva.cuentas.map((c) => (
@@ -63,7 +64,7 @@ export function FormularioOportunidad({
             ))}
           </select>
           {estado.errores.cuentaId && (
-            <span className="text-red-700">{estado.errores.cuentaId}</span>
+            <span className="text-brasa">{estado.errores.cuentaId}</span>
           )}
         </label>
       )}

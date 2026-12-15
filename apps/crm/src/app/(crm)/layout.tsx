@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Navegacion } from "@/componentes/navegacion";
 import { cerrarSesion } from "@/modules/heimdall/acciones";
 import { requerirUsuario } from "@/modules/heimdall/servidor";
 
@@ -11,21 +12,20 @@ export default async function DisenoCrm({
 
   return (
     <>
-      <header className="flex items-center gap-6 border-b border-zinc-200 px-6 py-3">
-        <Link href="/" className="font-semibold">
+      <header className="sticky top-0 z-10 flex items-center gap-6 border-b border-borde bg-fondo/85 px-6 py-3 backdrop-blur">
+        <Link
+          href="/"
+          className="font-titulo text-2xl font-semibold tracking-wide text-texto"
+        >
           Yggdrasil
         </Link>
-        <nav className="flex flex-1 gap-4">
-          <Link href="/embudo" className="underline-offset-4 hover:underline">
-            Embudo
-          </Link>
-          <Link href="/cuentas" className="underline-offset-4 hover:underline">
-            Cuentas
-          </Link>
-        </nav>
-        <span className="text-sm text-zinc-600">{correo}</span>
+        <Navegacion />
+        <span className="hidden text-sm text-suave sm:inline">{correo}</span>
         <form action={cerrarSesion}>
-          <button type="submit" className="text-sm underline">
+          <button
+            type="submit"
+            className="text-sm text-suave underline-offset-4 transition hover:text-aurora hover:underline"
+          >
             Salir
           </button>
         </form>

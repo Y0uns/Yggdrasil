@@ -1,4 +1,6 @@
-const estiloEntrada = "w-full rounded border border-zinc-300 px-3 py-2";
+import { botonPrimario, entrada } from "./estilos";
+
+const estiloEntrada = entrada;
 
 type Props = {
   etiqueta: string;
@@ -22,7 +24,7 @@ export function Campo({
   marcador,
 }: Props) {
   return (
-    <label className="flex flex-col gap-1 text-sm">
+    <label className="flex flex-col gap-1 text-sm text-suave">
       {etiqueta}
       <input
         name={nombre}
@@ -36,7 +38,7 @@ export function Campo({
         aria-invalid={error ? true : undefined}
         className={estiloEntrada}
       />
-      {error && <span className="text-red-700">{error}</span>}
+      {error && <span className="text-brasa">{error}</span>}
     </label>
   );
 }
@@ -49,7 +51,7 @@ export function AreaTexto({
   requerido,
 }: Omit<Props, "tipo">) {
   return (
-    <label className="flex flex-col gap-1 text-sm">
+    <label className="flex flex-col gap-1 text-sm text-suave">
       {etiqueta}
       <textarea
         name={nombre}
@@ -59,7 +61,7 @@ export function AreaTexto({
         aria-invalid={error ? true : undefined}
         className={estiloEntrada}
       />
-      {error && <span className="text-red-700">{error}</span>}
+      {error && <span className="text-brasa">{error}</span>}
     </label>
   );
 }
@@ -81,7 +83,7 @@ export function Seleccion({
   vacio?: string;
 }) {
   return (
-    <label className="flex flex-col gap-1 text-sm">
+    <label className="flex flex-col gap-1 text-sm text-suave">
       {etiqueta}
       {/* La clave fuerza a recrear la lista cuando cambia el valor: sin ella, React
           la devuelve a su opción inicial al terminar el envío y se pierde lo elegido. */}
@@ -98,18 +100,17 @@ export function Seleccion({
           </option>
         ))}
       </select>
-      {error && <span className="text-red-700">{error}</span>}
+      {error && <span className="text-brasa">{error}</span>}
     </label>
   );
 }
 
 export function ErrorGeneral({ error }: { error: string | null }) {
   return error ? (
-    <p role="alert" className="text-sm text-red-700">
+    <p role="alert" className="text-sm text-brasa">
       {error}
     </p>
   ) : null;
 }
 
-export const estiloBoton =
-  "rounded bg-zinc-900 px-3 py-2 text-sm text-white disabled:opacity-60";
+export const estiloBoton = botonPrimario;

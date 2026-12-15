@@ -1,18 +1,19 @@
 "use client";
 
 import { useActionState } from "react";
+import { botonPrimario, entrada } from "@/componentes/estilos";
 import { iniciarSesion, type EstadoLogin } from "@/modules/heimdall/acciones";
 
 const inicial: EstadoLogin = { error: null };
-const campo = "w-full rounded border border-zinc-300 px-3 py-2";
+const campo = entrada;
 
 export function FormularioLogin({ siguiente }: { siguiente: string }) {
   const [estado, accion, enviando] = useActionState(iniciarSesion, inicial);
 
   return (
-    <form action={accion} className="flex w-full max-w-sm flex-col gap-4">
+    <form action={accion} className="flex w-full flex-col gap-4">
       <input type="hidden" name="next" value={siguiente} />
-      <label className="flex flex-col gap-1">
+      <label className="flex flex-col gap-1 text-sm text-suave">
         Correo
         <input
           name="correo"
@@ -22,7 +23,7 @@ export function FormularioLogin({ siguiente }: { siguiente: string }) {
           className={campo}
         />
       </label>
-      <label className="flex flex-col gap-1">
+      <label className="flex flex-col gap-1 text-sm text-suave">
         Contraseña
         <input
           name="clave"
@@ -33,15 +34,11 @@ export function FormularioLogin({ siguiente }: { siguiente: string }) {
         />
       </label>
       {estado.error && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-brasa">
           {estado.error}
         </p>
       )}
-      <button
-        type="submit"
-        disabled={enviando}
-        className="rounded bg-zinc-900 px-3 py-2 text-white disabled:opacity-60"
-      >
+      <button type="submit" disabled={enviando} className={botonPrimario}>
         {enviando ? "Entrando…" : "Entrar"}
       </button>
     </form>

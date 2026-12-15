@@ -1,24 +1,66 @@
 @import "tailwindcss";
 
+/* Aurora: bosque y noche boreal. El tema es oscuro fijo. */
+@theme {
+  --color-fondo: #0b1713;
+  --color-superficie: #10211b;
+  --color-tarjeta: #17302a;
+  --color-tarjeta-alta: #1d3b33;
+  --color-borde: #1f3f36;
+  --color-borde-fuerte: #2e5a4c;
+  --color-texto: #e6f0ea;
+  --color-suave: #92b8a9;
+  --color-aurora: #5ee6a8;
+  --color-aurora-fuerte: #7bf0bd;
+  --color-violeta: #9b7fe0;
+  --color-violeta-claro: #b9a5ee;
+  --color-brasa: #f08a6b;
+
+  /* Tono de cada etapa del embudo: barra de color y color de texto. */
+  --color-etapa-1: #3e8f7a;
+  --color-etapa-1-texto: #6cc4aa;
+  --color-etapa-2: #45b592;
+  --color-etapa-2-texto: #5ccfa8;
+  --color-etapa-3: #5ee6a8;
+  --color-etapa-3-texto: #5ee6a8;
+  --color-etapa-4: #9b7fe0;
+  --color-etapa-4-texto: #b9a5ee;
+
+  --font-titulo: var(--font-cormorant), Georgia, serif;
+  --font-texto: var(--font-inter), system-ui, sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-fondo);
+  background-image:
+    radial-gradient(
+      60rem 28rem at 85% -10%,
+      rgb(155 127 224 / 0.12),
+      transparent 70%
+    ),
+    radial-gradient(
+      50rem 24rem at 5% -15%,
+      rgb(94 230 168 / 0.1),
+      transparent 70%
+    );
+  background-repeat: no-repeat;
+  color: var(--color-texto);
+  font-family: var(--font-texto);
+}
+
+::selection {
+  background: rgb(94 230 168 / 0.3);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-aurora);
+  outline-offset: 2px;
+}
+
+.cifras {
+  font-variant-numeric: tabular-nums;
 }

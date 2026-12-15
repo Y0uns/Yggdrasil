@@ -40,7 +40,7 @@ export function FormularioActividad({
     <form
       key={estado.version}
       action={enviar}
-      className="flex flex-col gap-3 rounded border border-zinc-200 p-4"
+      className="flex flex-col gap-3 rounded-xl border border-borde bg-superficie p-4"
     >
       <div className="grid gap-3 sm:grid-cols-2">
         <Seleccion

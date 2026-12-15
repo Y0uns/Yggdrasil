@@ -1,5 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import {
+  botonPrimario,
+  botonSecundario,
+  subtitulo,
+  volver,
+} from "@/componentes/estilos";
 import { obtenerDb } from "@/db/client";
 import { requerirUsuario } from "@/modules/heimdall/servidor";
 import { fechaLarga, pesos } from "@/modules/urdr/fechas";
@@ -25,13 +31,18 @@ export default async function DetalleOportunidad({
 
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 p-6">
-      <Link href="/embudo" className="text-sm underline">
+      <Link href="/embudo" className={volver}>
         ← Embudo
       </Link>
       <div>
-        <h1 className="text-2xl font-semibold">{o.titulo}</h1>
-        <p className="text-zinc-500">
-          <Link href={`/cuentas/${o.cuentaId}`} className="underline">
+        <h1 className="font-titulo text-4xl font-semibold tracking-wide text-texto">
+          {o.titulo}
+        </h1>
+        <p className="text-suave">
+          <Link
+            href={`/cuentas/${o.cuentaId}`}
+            className="text-aurora underline-offset-4 hover:underline"
+          >
             {o.cuentaNombre}
           </Link>{" "}
           · {o.etapaNombre}
@@ -52,18 +63,17 @@ export default async function DetalleOportunidad({
               probabilidad: String(o.probabilidad),
             }}
           />
-          <section className="flex max-w-xl flex-col gap-4 border-t border-zinc-200 pt-6">
-            <h2 className="text-lg font-semibold">Cerrar la oportunidad</h2>
+          <section className="flex max-w-xl flex-col gap-4 border-t border-borde pt-6">
+            <h2 className={subtitulo}>Cerrar la oportunidad</h2>
             <form action={ganarOportunidad.bind(null, id)}>
-              <button
-                type="submit"
-                className="rounded bg-zinc-900 px-3 py-2 text-sm text-white"
-              >
+              <button type="submit" className={botonPrimario}>
                 Marcar ganada
               </button>
             </form>
-            <details className="rounded border border-zinc-200 p-3">
-              <summary className="cursor-pointer">Marcar perdida</summary>
+            <details className="rounded-xl border border-borde bg-superficie p-3">
+              <summary className="cursor-pointer text-brasa">
+                Marcar perdida
+              </summary>
               <div className="pt-3">
                 <FormularioPerdida accion={perderOportunidad.bind(null, id)} />
               </div>
@@ -78,10 +88,7 @@ export default async function DetalleOportunidad({
           </p>
           {o.motivoPerdida && <p>Motivo: {o.motivoPerdida}</p>}
           <form action={reabrirOportunidad.bind(null, id)}>
-            <button
-              type="submit"
-              className="rounded border border-zinc-300 px-3 py-2 text-sm"
-            >
+            <button type="submit" className={botonSecundario}>
               Reabrir
             </button>
           </form>
