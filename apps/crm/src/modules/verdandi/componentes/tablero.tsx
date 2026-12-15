@@ -137,7 +137,9 @@ export function Tablero({
                     {pesos(o.monto)} · {o.probabilidad} %
                   </span>
                   {o.fechaCierreEstimada && (
-                    <span className={vencida ? "text-red-700" : "text-zinc-500"}>
+                    <span
+                      className={vencida ? "text-red-700" : "text-zinc-500"}
+                    >
                       Cierre {fechaDeDia(o.fechaCierreEstimada)}
                       {vencida && " (vencida)"}
                     </span>

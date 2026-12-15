@@ -72,7 +72,8 @@ export async function editarOportunidad(
   datos: FormData,
 ): Promise<EstadoForm> {
   await requerirUsuario();
-  if (!esUuid(id)) return fallo(anterior, datos, {}, "Oportunidad no encontrada.");
+  if (!esUuid(id))
+    return fallo(anterior, datos, {}, "Oportunidad no encontrada.");
   const validado = validarOportunidad(datos);
   if (!validado.ok) return fallo(anterior, datos, validado.errores);
   const { probabilidad, ...resto } = validado.datos;
@@ -90,11 +91,9 @@ export async function editarOportunidad(
       .returning({ id: oportunidades.id });
   } catch (error) {
     if (esViolacionDeLlave(error)) {
-      return fallo(
-        anterior,
-        datos,
-        { contactoId: "Ese contacto no es de la empresa de esta oportunidad." },
-      );
+      return fallo(anterior, datos, {
+        contactoId: "Ese contacto no es de la empresa de esta oportunidad.",
+      });
     }
     throw error;
   }

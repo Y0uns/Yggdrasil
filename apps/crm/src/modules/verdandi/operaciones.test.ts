@@ -87,7 +87,11 @@ describe("listarEmbudo", () => {
 
     expect(embudo.map((e) => e.nombre)).toEqual(etapas.map((e) => e.nombre));
     expect(embudo[0]).toMatchObject({ cantidad: 2, total: 1500 });
-    expect(embudo[1]).toMatchObject({ cantidad: 0, total: 0, oportunidades: [] });
+    expect(embudo[1]).toMatchObject({
+      cantidad: 0,
+      total: 0,
+      oportunidades: [],
+    });
     expect(embudo[3].oportunidades[0]).toMatchObject({
       titulo: "Grande",
       cuentaNombre: "Minera Norte",

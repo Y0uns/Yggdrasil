@@ -52,4 +52,3 @@ export const idOpcional = z
     message: "Elección no válida.",
   })
   .transform((valor) => (valor === "" ? null : valor));
-

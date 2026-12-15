@@ -1,7 +1,12 @@
 "use client";
 
 import { Fragment, useActionState, useState } from "react";
-import { Campo, ErrorGeneral, Seleccion, estiloBoton } from "@/componentes/campo";
+import {
+  Campo,
+  ErrorGeneral,
+  Seleccion,
+  estiloBoton,
+} from "@/componentes/campo";
 import { estadoInicial, type EstadoForm } from "@/lib/estado";
 
 type Accion = (anterior: EstadoForm, datos: FormData) => Promise<EstadoForm>;
@@ -40,10 +45,12 @@ export function FormularioOportunidad({
     <form action={enviar} className="flex max-w-xl flex-col gap-4">
       {nueva && (
         <label className="flex flex-col gap-1 text-sm">
+          {/* Sin "value" y con "key": al fallar un envío React reinicia el formulario, y una lista controlada volvería a "Elige una empresa". */}
           Empresa
           <select
             name="cuentaId"
-            value={cuentaId}
+            key={estado.valores.cuentaId ?? ""}
+            defaultValue={cuentaId}
             onChange={(e) => setCuentaId(e.target.value)}
             aria-invalid={estado.errores.cuentaId ? true : undefined}
             className="w-full rounded border border-zinc-300 px-3 py-2"
@@ -116,9 +123,7 @@ export function FormularioOportunidad({
       </Fragment>
       <Campo
         etiqueta={
-          nueva
-            ? "Probabilidad % (vacío = la de la etapa)"
-            : "Probabilidad %"
+          nueva ? "Probabilidad % (vacío = la de la etapa)" : "Probabilidad %"
         }
         nombre="probabilidad"
         tipo="number"

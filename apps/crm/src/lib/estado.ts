@@ -48,7 +48,7 @@ export const exito = (anterior: EstadoForm): EstadoForm => ({
 
 /** Postgres avisa con el código 23503 cuando una llave foránea no se cumple. */
 export function esViolacionDeLlave(error: unknown): boolean {
-  for (let actual = error; actual && typeof actual === "object"; ) {
+  for (let actual = error; actual && typeof actual === "object";) {
     if ((actual as { code?: unknown }).code === "23503") return true;
     actual = (actual as { cause?: unknown }).cause;
   }

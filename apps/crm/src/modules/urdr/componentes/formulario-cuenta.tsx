@@ -2,7 +2,12 @@
 
 import { useActionState } from "react";
 import { estadoInicial, type EstadoForm } from "@/lib/estado";
-import { AreaTexto, Campo, ErrorGeneral, estiloBoton } from "@/componentes/campo";
+import {
+  AreaTexto,
+  Campo,
+  ErrorGeneral,
+  estiloBoton,
+} from "@/componentes/campo";
 
 type Accion = (anterior: EstadoForm, datos: FormData) => Promise<EstadoForm>;
 
