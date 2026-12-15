@@ -1,63 +1,42 @@
 # Yggdrasil
 
-Colección de aplicaciones pequeñas ("ramas"), cada una con nombre de la mitología nórdica.
-El tronco aporta la infraestructura común y cada rama resuelve un problema concreto.
+Una colección de aplicaciones pequeñas, cada una con nombre de la mitología nórdica y un
+problema concreto que resolver. El tronco aporta lo común; cada rama hace una sola cosa.
 
-## Mapa de ramas
+El primer núcleo es un **CRM liviano para gestión comercial**: seguimiento de clientes,
+oportunidades y pronóstico de ventas, pensado para un gerente comercial.
 
-El primer núcleo es un CRM liviano, en `apps/crm`. El detalle está en [RAMAS.md](RAMAS.md).
+## Las ramas
 
-| Fase | Ramas                                               | Estado    |
-| ---- | --------------------------------------------------- | --------- |
-| 1    | Heimdall (login), Urðr (cuentas), Verðandi (embudo) | terminada |
-| 2    | Huginn (registro móvil), Gjallarhorn (alertas)      | pendiente |
-| 3    | Skuld (pronóstico), Odín (indicadores)              | pendiente |
-| 4    | Bragi (cotizaciones), Ratatoskr (importación)       | pendiente |
+| Rama        | Mito                           | Qué hace                                         | Estado    |
+| ----------- | ------------------------------ | ------------------------------------------------ | --------- |
+| Heimdall    | Guardián del Bifröst           | Que solo entre quien corresponde                 | lista     |
+| Urðr        | Norna de lo que fue            | La memoria de cada cliente: historial y ventas   | lista     |
+| Verðandi    | Norna de lo que es             | El embudo de ventas, de etapa en etapa           | lista     |
+| Loki        | Embaucador que cambia de forma | Inventa clientes ficticios para probar y mostrar | lista     |
+| Huginn      | Cuervo del pensamiento         | Registro rápido de actividades desde el celular  | pendiente |
+| Gjallarhorn | Cuerno de alerta               | Avisos: sin contacto, oportunidad estancada      | pendiente |
+| Skuld       | Norna de lo que será           | Pronóstico de ventas contra la meta              | pendiente |
+| Odín        | El que todo lo ve              | Panel de indicadores                             | pendiente |
+| Bragi       | Dios de la palabra             | Cotizaciones y propuestas en PDF                 | pendiente |
+| Ratatoskr   | Ardilla mensajera              | Importación de datos y conexión con correo       | pendiente |
 
-Además, Loki genera datos ficticios para desarrollo y demostraciones.
-
-## En producción
-
-La fase 1 está publicada en (dirección omitida) (Vercel, plan Hobby;
-base de datos y login en Supabase). El acceso está limitado a un único correo. Cómo se
-publicó y qué revisar antes de cargar datos reales: [docs/despliegue.md](docs/despliegue.md).
+El registro completo está en [RAMAS.md](RAMAS.md) y el glosario de personajes en
+[docs/mitologia.md](docs/mitologia.md).
 
 ## Qué hay construido
 
-- **Heimdall:** login con correo y contraseña; solo entra el correo autorizado.
-- **Urðr:** lista de cuentas (quién lleva más tiempo sin contacto, primero), ficha con
-  contactos, actividades y línea de tiempo mezclada con ventas ganadas y perdidas.
-- **Verðandi:** embudo kanban por etapas (arrastrar o "Mover a…"), crear y editar
-  oportunidades, marcar ganada o perdida (con motivo) y reabrir.
+- **Heimdall:** acceso restringido con correo y contraseña.
+- **Urðr:** lista de cuentas, ficha con contactos, actividades y una línea de tiempo que
+  mezcla lo conversado con las ventas ganadas y perdidas.
+- **Verðandi:** tablero kanban por etapas, con arrastre, creación y edición de
+  oportunidades, cierre como ganada o perdida y reapertura.
+- **Identidad "Aurora":** paleta de bosque y noche boreal, tipografía de saga y textos
+  con aire de mito, sin símbolos.
 
-El detalle técnico del CRM (rutas, datos, decisiones) está en [apps/crm/README.md](apps/crm/README.md).
+## Tecnología
 
-## Cómo correrlo
+Next.js · React · TypeScript · Tailwind · Supabase (Postgres y Auth) · Drizzle ORM ·
+Vitest.
 
-Requiere Node 24 o superior y pnpm 12 (`npm install -g pnpm@12`).
-
-```
-pnpm install
-pnpm dev
-```
-
-La app queda en http://localhost:3000. Antes de subir cambios:
-
-```
-pnpm format:check
-pnpm lint
-pnpm test
-pnpm build
-```
-
-## Datos ficticios (Loki)
-
-Para desarrollar y mostrar el CRM sin clientes reales, desde `apps/crm`:
-
-```
-pnpm loki:sembrar 12   # reemplaza los datos ficticios por 12 cuentas nuevas
-pnpm loki:limpiar      # borra solo lo ficticio
-```
-
-Loki solo siembra si `apps/crm/.env` tiene `ENTORNO=desarrollo` y la base no tiene cuentas
-reales. Antes de cargar clientes reales, corre `pnpm loki:limpiar`.
+Todos los datos de ejemplo son ficticios.

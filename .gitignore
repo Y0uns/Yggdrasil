@@ -14,3 +14,8 @@ next-env.d.ts
 # herramientas locales
 .claude/
 apps/crm/AGENTS.md
+
+# notas internas de trabajo (quedan en el disco, fuera del repositorio público)
+CLAUDE.md
+docs/superpowers/
+docs/despliegue.md
