@@ -101,6 +101,29 @@ Necesitas Node 24 o superior, [pnpm](https://pnpm.io) y un proyecto gratuito de
    `apps/crm`, `pnpm loki:sembrar` llena el CRM con clientes ficticios y `pnpm loki:limpiar`
    los borra.
 
+### Demo pública sin login
+
+Para que otras personas prueben el CRM sin cuenta, levanta una segunda instalación con su
+propia base. **Nunca actives el modo demo sobre una base con datos reales.**
+
+1. Crea otro proyecto de Supabase, desactiva el registro de usuarios y crea en Authentication
+   el usuario `demo@example.com`. Copia su id.
+2. En `apps/crm`, crea un archivo `.env.demo` (git lo ignora) con `DATABASE_URL` de ese
+   proyecto, `MODO_DEMO=1`, `DEMO_USUARIO_ID` y `ENTORNO=desarrollo`.
+3. Crea las tablas y abre la demo una vez en tu máquina, para que se registre el usuario:
+
+   ```sh
+   node --env-file=.env.demo node_modules/drizzle-kit/bin.cjs migrate
+   node --env-file=.env.demo node_modules/next/dist/bin/next dev
+   ```
+
+4. Carga los datos ficticios: `pnpm exec tsx --env-file=.env.demo src/modules/loki/cli.ts sembrar 16`.
+5. Despliega otro proyecto (por ejemplo en Vercel, con `apps/crm` como raíz) con
+   `DATABASE_URL`, `MODO_DEMO` y `DEMO_USUARIO_ID`.
+
+En la demo no se pide login, no se pueden subir archivos (importar y logo), los buscadores no
+la indexan y lo que escribe un visitante lo ven los demás.
+
 Para comprobar el código: `pnpm lint`, `pnpm test` y `pnpm build`.
 
 Todos los datos de ejemplo son ficticios.

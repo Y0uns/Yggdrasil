@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { obtenerDb } from "@/db/client";
+import { esDemo } from "@/modules/heimdall/entorno";
 import { requerirUsuario } from "@/modules/heimdall/servidor";
 import { asegurarUsuario } from "@/modules/heimdall/usuarios";
 import { ErrorArchivo, leerTabla, type Tabla } from "./archivo";
@@ -29,6 +30,9 @@ export type RespuestaImportacion =
   Fallo | { ok: true; empresas: number; contactos: number };
 
 async function tablaDe(datos: FormData): Promise<Tabla | Fallo> {
+  if (esDemo()) {
+    return { ok: false, error: "En la demo no se pueden subir archivos." };
+  }
   const archivo = datos.get("archivo");
   if (!(archivo instanceof File) || archivo.size === 0) {
     return { ok: false, error: "Elige un archivo para importar." };

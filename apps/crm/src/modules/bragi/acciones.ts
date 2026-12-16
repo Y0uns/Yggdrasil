@@ -6,6 +6,7 @@ import { z } from "zod";
 import { obtenerDb } from "@/db/client";
 import { estadoCotizacion } from "@/db/schema";
 import { exito, fallo, type EstadoForm } from "@/lib/estado";
+import { esDemo } from "@/modules/heimdall/entorno";
 import { requerirUsuario } from "@/modules/heimdall/servidor";
 import { asegurarUsuario } from "@/modules/heimdall/usuarios";
 import { hoyEnChile } from "@/modules/urdr/fechas";
@@ -27,6 +28,11 @@ export async function guardarDatosEmpresa(
   const usuario = await requerirUsuario();
   const validado = await validarEmpresa(datos);
   if (!validado.ok) return fallo(anterior, datos, validado.errores);
+  if (esDemo() && validado.datos.logo.accion === "subir") {
+    return fallo(anterior, datos, {
+      logo: "En la demo no se pueden subir archivos.",
+    });
+  }
 
   const db = obtenerDb();
   await asegurarUsuario(db, usuario);
