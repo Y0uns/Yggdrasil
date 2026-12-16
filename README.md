@@ -119,7 +119,9 @@ propia base. **Nunca actives el modo demo sobre una base con datos reales.**
 
 4. Carga los datos ficticios: `pnpm exec tsx --env-file=.env.demo src/modules/loki/cli.ts sembrar 16`.
 5. Despliega otro proyecto (por ejemplo en Vercel, con `apps/crm` como raíz) con
-   `DATABASE_URL`, `MODO_DEMO` y `DEMO_USUARIO_ID`.
+   `DATABASE_URL`, `MODO_DEMO` y `DEMO_USUARIO_ID`. En el despliegue, usa en `DATABASE_URL` la
+   cadena de **Transaction pooler** (puerto 6543): con Session pooler, varias visitas a la vez
+   agotan las conexiones.
 
 En la demo no se pide login, no se pueden subir archivos (importar y logo), los buscadores no
 la indexan y lo que escribe un visitante lo ven los demás.
