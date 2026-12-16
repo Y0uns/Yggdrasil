@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
+import { esDemo } from "@/modules/heimdall/entorno";
 import "./globals.css";
 
 const titulos = Cormorant_Garamond({
@@ -12,6 +13,8 @@ const textos = Inter({ subsets: ["latin"], variable: "--font-inter" });
 export const metadata: Metadata = {
   title: "Yggdrasil CRM",
   description: "Seguimiento de clientes y oportunidades",
+  // La demo se comparte por enlace: que los buscadores no la indexen.
+  ...(esDemo() && { robots: { index: false, follow: false } }),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -8,9 +8,11 @@ import { guardarDatosEmpresa } from "../acciones";
 export function FormularioEmpresa({
   iniciales,
   tieneLogo,
+  permiteLogo,
 }: {
   iniciales: Record<string, string>;
   tieneLogo: boolean;
+  permiteLogo: boolean;
 }) {
   const [estado, enviar, enviando] = useActionState(
     guardarDatosEmpresa,
@@ -66,19 +68,21 @@ export function FormularioEmpresa({
         error={estado.errores.correo}
       />
 
-      <label className="flex flex-col gap-1 text-sm text-suave">
-        Logo (PNG o JPG, hasta 500 KB)
-        <input
-          type="file"
-          name="logo"
-          accept="image/png,image/jpeg"
-          className="text-texto file:mr-3 file:rounded-lg file:border file:border-borde-fuerte file:bg-superficie file:px-3 file:py-1.5 file:text-texto"
-        />
-        {estado.errores.logo && (
-          <span className="text-brasa">{estado.errores.logo}</span>
-        )}
-      </label>
-      {tieneLogo && (
+      {permiteLogo && (
+        <label className="flex flex-col gap-1 text-sm text-suave">
+          Logo (PNG o JPG, hasta 500 KB)
+          <input
+            type="file"
+            name="logo"
+            accept="image/png,image/jpeg"
+            className="text-texto file:mr-3 file:rounded-lg file:border file:border-borde-fuerte file:bg-superficie file:px-3 file:py-1.5 file:text-texto"
+          />
+          {estado.errores.logo && (
+            <span className="text-brasa">{estado.errores.logo}</span>
+          )}
+        </label>
+      )}
+      {permiteLogo && tieneLogo && (
         <label className="flex items-center gap-2 text-sm text-suave">
           <input type="checkbox" name="quitarLogo" /> Quitar el logo actual
         </label>
