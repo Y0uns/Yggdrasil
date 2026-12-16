@@ -9,6 +9,9 @@ El primer núcleo es un **CRM liviano para gestión comercial**: seguimiento de 
 oportunidades y pronóstico de ventas, pensado para un gerente comercial que quiere ver
 cómo van sus ventas sin aprender un sistema enorme.
 
+**[Probar la demo](https://yggdrasil-demo.vercel.app)**: se entra sin cuenta y todos los datos
+son ficticios. Lo que escribas lo ven otras personas, así que no pongas datos reales.
+
 ## Cómo se ve
 
 | Portada                                       | Negocios                                    |
