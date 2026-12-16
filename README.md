@@ -48,4 +48,26 @@ El registro completo está en [RAMAS.md](RAMAS.md) y el glosario de personajes e
 Next.js · React · TypeScript · Tailwind · Supabase (Postgres y Auth) · Drizzle ORM ·
 Vitest.
 
+## Cómo correrlo
+
+Necesitas Node 24 o superior, [pnpm](https://pnpm.io) y un proyecto gratuito de
+[Supabase](https://supabase.com).
+
+1. Instala las dependencias: `pnpm install`.
+2. En `apps/crm`, copia `.env.example` como `.env` y completa los valores (cada variable
+   está explicada en el archivo).
+3. En Supabase, entra a Authentication y crea un usuario con el correo que pusiste en
+   `CORREO_PERMITIDO`.
+4. Crea las tablas, desde `apps/crm`: `pnpm db:migrate`.
+5. Arranca el CRM desde la raíz: `pnpm dev` y abre <http://localhost:3000>.
+6. Opcional, con `ENTORNO=desarrollo` en el `.env` y después de iniciar sesión una vez: desde
+   `apps/crm`, `pnpm loki:sembrar` llena el CRM con clientes ficticios y `pnpm loki:limpiar`
+   los borra.
+
+Para comprobar el código: `pnpm lint`, `pnpm test` y `pnpm build`.
+
 Todos los datos de ejemplo son ficticios.
+
+## Licencia
+
+[MIT](LICENSE).
