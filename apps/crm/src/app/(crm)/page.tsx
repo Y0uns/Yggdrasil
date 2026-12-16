@@ -49,6 +49,14 @@ const ACCESOS = [
       "Cómo van tus ventas: conversión, ciclo de venta y ticket promedio, en el período que elijas.",
     tono: "hover:border-aurora-fuerte",
   },
+  {
+    href: "/bragi",
+    titulo: "Bragi",
+    epigrafe: "La palabra que cierra el trato",
+    descripcion:
+      "Cotizaciones en PDF con detalle e IVA, listas para enviar al cliente.",
+    tono: "hover:border-violeta-claro",
+  },
 ];
 
 export default function Home() {

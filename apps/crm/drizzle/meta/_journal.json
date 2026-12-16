@@ -43,6 +43,13 @@
       "when": 1797378249447,
       "tag": "0005_metas",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797392874118,
+      "tag": "0006_bragi",
+      "breakpoints": true
     }
   ]
 }

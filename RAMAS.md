@@ -12,3 +12,4 @@ Estados: `semilla` (idea) → `brote` (en desarrollo) → `rama` (MVP usable) �
 | Gjallarhorn | Cuerno de alerta               | Que no se pase un seguimiento, un cierre ni un cliente | rama   | `apps/crm/src/modules/gjallarhorn` |
 | Skuld       | Norna de lo que será           | Saber cuánto se espera vender frente a la meta         | rama   | `apps/crm/src/modules/skuld`       |
 | Odín        | El que todo lo ve              | Ver cómo van las ventas: conversión, ciclo y ticket    | rama   | `apps/crm/src/modules/odin`        |
+| Bragi       | Dios de la palabra             | Cotizaciones y propuestas en PDF para el cliente       | rama   | `apps/crm/src/modules/bragi`       |

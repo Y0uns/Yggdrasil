@@ -11,3 +11,4 @@ Cada rama del CRM vive como un módulo aislado dentro de `src/modules/`:
 - `gjallarhorn`: panel de avisos y alertas
 - `skuld`: metas y pronóstico de ventas
 - `odin`: indicadores de ventas
+- `bragi`: cotizaciones en PDF con detalle e IVA
