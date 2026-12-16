@@ -98,6 +98,7 @@ describe("modelo de datos", () => {
         "contactos",
         "cuentas",
         "etapas",
+        "metas",
         "oportunidades",
         "usuarios",
       ].map((relname) => ({ relname, rls: true })),

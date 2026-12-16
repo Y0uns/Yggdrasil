@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { leerFecha, texto, type Resultado } from "@/lib/formularios";
+import { leerFecha, leerMonto, texto, type Resultado } from "@/lib/formularios";
 
 export type DatosOportunidad = {
   titulo: string;
@@ -10,16 +10,7 @@ export type DatosOportunidad = {
   probabilidad: number | null;
 };
 
-const MONTO_MAXIMO = 9_999_999_999_999;
 const esUuid = (valor: string) => z.uuid().safeParse(valor).success;
-
-/** "1.500.000", "$ 1500000" → 1500000; null si no es un entero de pesos razonable. */
-function leerMonto(valor: string): number | null {
-  const limpio = valor.replace(/[.\s$]/g, "");
-  if (!/^\d+$/.test(limpio)) return null;
-  const monto = Number(limpio);
-  return monto <= MONTO_MAXIMO ? monto : null;
-}
 
 /** Campos comunes a crear y editar. La empresa y la etapa solo se piden al crear. */
 export function validarOportunidad(

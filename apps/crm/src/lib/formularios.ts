@@ -24,6 +24,16 @@ export function leerFecha(valor: string): Date | null {
     : fecha;
 }
 
+const MONTO_MAXIMO = 9_999_999_999_999;
+
+/** "1.500.000", "$ 1500000" → 1500000; null si no es un entero de pesos razonable. */
+export function leerMonto(valor: string): number | null {
+  const limpio = valor.replace(/[.\s$]/g, "");
+  if (!/^\d+$/.test(limpio)) return null;
+  const monto = Number(limpio);
+  return monto <= MONTO_MAXIMO ? monto : null;
+}
+
 export function resolver<T>(
   esquema: z.ZodType<T>,
   entrada: Record<string, string>,

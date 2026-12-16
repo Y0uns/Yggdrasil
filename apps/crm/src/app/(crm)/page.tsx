@@ -33,6 +33,14 @@ const ACCESOS = [
       "Los avisos del día: seguimientos vencidos, cierres atrasados, cuentas sin contacto y negocios estancados.",
     tono: "hover:border-brasa",
   },
+  {
+    href: "/skuld",
+    titulo: "Skuld",
+    epigrafe: "Lo que será",
+    descripcion:
+      "Cuánto esperas vender en el período que elijas, según la probabilidad de cada negocio, frente a tu meta.",
+    tono: "hover:border-violeta",
+  },
 ];
 
 export default function Home() {

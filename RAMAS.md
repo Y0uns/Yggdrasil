@@ -10,3 +10,4 @@ Estados: `semilla` (idea) → `brote` (en desarrollo) → `rama` (MVP usable) �
 | Huginn      | Cuervo del pensamiento         | Anotar lo que pasó antes de que se olvide              | rama   | `apps/crm/src/modules/huginn`      |
 | Loki        | Embaucador que cambia de forma | Probar y mostrar el CRM sin clientes reales            | rama   | `apps/crm/src/modules/loki`        |
 | Gjallarhorn | Cuerno de alerta               | Que no se pase un seguimiento, un cierre ni un cliente | rama   | `apps/crm/src/modules/gjallarhorn` |
+| Skuld       | Norna de lo que será           | Saber cuánto se espera vender frente a la meta         | rama   | `apps/crm/src/modules/skuld`       |

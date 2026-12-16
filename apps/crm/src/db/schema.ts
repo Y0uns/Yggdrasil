@@ -185,3 +185,23 @@ export const actividades = pgTable(
     index("actividades_cuenta_fecha").on(t.cuentaId, t.fecha),
   ],
 ).enableRLS();
+
+/** Meta de ventas de un período elegido por el usuario (un mes, un trimestre, lo que quiera). */
+export const metas = pgTable(
+  "metas",
+  {
+    id: id(),
+    nombre: text("nombre"),
+    monto: bigint("monto", { mode: "number" }).notNull(),
+    desde: date("desde").notNull(),
+    hasta: date("hasta").notNull(),
+    duenoId: uuid("dueno_id")
+      .notNull()
+      .references(() => usuarios.id),
+    creadoEn: creadoEn(),
+  },
+  (t) => [
+    check("metas_monto", sql`${t.monto} > 0`),
+    check("metas_periodo", sql`${t.hasta} >= ${t.desde}`),
+  ],
+).enableRLS();
