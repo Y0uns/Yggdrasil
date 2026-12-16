@@ -11,6 +11,7 @@ const ENLACES = [
   { href: "/skuld", texto: "Skuld" },
   { href: "/odin", texto: "Odín" },
   { href: "/bragi", texto: "Bragi" },
+  { href: "/ratatoskr", texto: "Ratatoskr" },
 ];
 
 export function Navegacion({ alertas = 0 }: { alertas?: number }) {
