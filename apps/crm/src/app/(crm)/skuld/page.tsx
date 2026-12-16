@@ -1,6 +1,7 @@
 import { desc } from "drizzle-orm";
 import Link from "next/link";
 import { EncabezadoPagina } from "@/componentes/encabezado-pagina";
+import { encabezadoDe } from "@/lib/secciones";
 import {
   botonPrimario,
   botonSecundario,
@@ -89,8 +90,7 @@ export default async function Skuld({
 
   const encabezado = (
     <EncabezadoPagina
-      titulo="Skuld"
-      epigrafe="Lo que será"
+      {...encabezadoDe("/skuld")}
       descripcion="Cuánto esperas vender en el período que elijas, según la probabilidad de cada negocio, frente a tu meta."
       acciones={
         <Link href="/skuld/nueva" className={botonPrimario}>

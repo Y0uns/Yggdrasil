@@ -1,15 +1,34 @@
 import Link from "next/link";
 import { SECCIONES } from "@/lib/secciones";
 
-const ACCESOS = [
-  ...SECCIONES,
+const PRINCIPALES = [
+  {
+    href: "/negocios",
+    texto: "Ver mis negocios",
+    tono: "hover:border-violeta",
+  },
+  {
+    href: "/bragi",
+    texto: "Crear una cotización",
+    tono: "hover:border-violeta-claro",
+  },
+  {
+    href: "/huginn",
+    texto: "Anotar lo que hablé",
+    tono: "hover:border-aurora",
+  },
+  { href: "/gjallarhorn", texto: "Ver mis avisos", tono: "hover:border-brasa" },
+];
+
+const MAS = [
+  ...SECCIONES.filter((s) =>
+    ["/cuentas", "/skuld", "/odin", "/ratatoskr"].includes(s.href),
+  ),
   {
     href: "/guia",
     titulo: "Guía",
-    epigrafe: "Para no perderse en el árbol",
     descripcion:
       "Qué es cada sección, para qué sirve y cuándo conviene usarla.",
-    tono: "hover:border-violeta",
   },
 ];
 
@@ -24,23 +43,45 @@ export default function Home() {
           El árbol donde se ordenan tus ventas.
         </p>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        {ACCESOS.map((acceso) => (
-          <Link
-            key={acceso.href}
-            href={acceso.href}
-            className={`group flex flex-col gap-2 rounded-2xl border border-borde bg-superficie p-6 transition ${acceso.tono}`}
-          >
-            <span className="font-titulo text-3xl font-semibold text-texto">
-              {acceso.titulo}
-            </span>
-            <span className="font-titulo text-lg italic text-aurora">
-              {acceso.epigrafe}
-            </span>
-            <span className="text-suave">{acceso.descripcion}</span>
-          </Link>
-        ))}
-      </div>
+
+      <section aria-labelledby="que-hacer" className="flex flex-col gap-4">
+        <h2
+          id="que-hacer"
+          className="font-titulo text-3xl font-semibold text-texto"
+        >
+          ¿Qué quieres hacer hoy?
+        </h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {PRINCIPALES.map((p) => (
+            <Link
+              key={p.href}
+              href={p.href}
+              className={`rounded-2xl border border-borde bg-superficie p-6 font-titulo text-2xl font-semibold text-texto transition ${p.tono}`}
+            >
+              {p.texto}
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="mas" className="flex flex-col gap-3">
+        <h2 id="mas" className="text-sm uppercase tracking-wide text-suave">
+          Y también
+        </h2>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {MAS.map((s) => (
+            <li key={s.href}>
+              <Link
+                href={s.href}
+                className="flex h-full flex-col gap-1 rounded-xl border border-borde bg-superficie p-4 transition hover:border-aurora"
+              >
+                <span className="font-medium text-texto">{s.titulo}</span>
+                <span className="text-sm text-suave">{s.descripcion}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }

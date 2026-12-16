@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** Título de pantalla con su epígrafe de la mitología y una línea que explica para qué sirve. */
+/** Título de pantalla con una línea que explica para qué sirve y, en segundo plano, el personaje de la mitología. */
 export function EncabezadoPagina({
   titulo,
   epigrafe,
@@ -18,10 +18,12 @@ export function EncabezadoPagina({
         <h1 className="font-titulo text-4xl font-semibold tracking-wide text-texto">
           {titulo}
         </h1>
-        {epigrafe && (
-          <p className="font-titulo text-lg italic text-aurora">{epigrafe}</p>
-        )}
         {descripcion && <p className="max-w-xl text-suave">{descripcion}</p>}
+        {epigrafe && (
+          <p className="font-titulo text-sm italic text-aurora/80">
+            {epigrafe}
+          </p>
+        )}
       </div>
       {acciones}
     </div>

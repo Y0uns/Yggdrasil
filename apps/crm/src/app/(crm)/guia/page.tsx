@@ -13,7 +13,7 @@ export default async function Guia() {
       <EncabezadoPagina
         titulo="Guía"
         epigrafe="Para no perderse en el árbol"
-        descripcion="Cada sección lleva el nombre de un personaje nórdico. Aquí está qué hace cada una y cuándo conviene entrar."
+        descripcion="Qué hace cada sección y cuándo conviene entrar. Los personajes nórdicos son solo la firma de cada una."
       />
       <ul className="grid gap-4 md:grid-cols-2">
         {SECCIONES.map((s) => (
@@ -25,7 +25,9 @@ export default async function Guia() {
                     {s.titulo}
                   </Link>
                 </h2>
-                <p className="font-titulo italic text-aurora">{s.epigrafe}</p>
+                <p className="font-titulo text-sm italic text-aurora/80">
+                  {s.personaje} · {s.epigrafe}
+                </p>
               </header>
               <p>{s.descripcion}</p>
               <dl className="flex flex-col gap-2 text-sm">
@@ -34,7 +36,7 @@ export default async function Guia() {
                   <dd>{s.cuando}</dd>
                 </div>
                 <div>
-                  <dt className="text-suave">El nombre</dt>
+                  <dt className="text-suave">Por qué se llama {s.personaje}</dt>
                   <dd>{s.mito}</dd>
                 </div>
               </dl>

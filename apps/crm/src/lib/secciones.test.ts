@@ -9,7 +9,9 @@ test("cada sección tiene todos sus textos y una dirección única", () => {
   for (const s of SECCIONES) {
     expect(s.href).toMatch(/^\/[a-z]+$/);
     expect(s.titulo.trim().length).toBeGreaterThan(2);
-    for (const texto of [s.epigrafe, s.descripcion, s.mito, s.cuando]) {
+    expect(s.personaje.trim().length).toBeGreaterThan(2);
+    expect(s.epigrafe.trim().length).toBeGreaterThanOrEqual(5);
+    for (const texto of [s.descripcion, s.mito, s.cuando]) {
       expect(texto.trim().length).toBeGreaterThanOrEqual(10);
     }
   }

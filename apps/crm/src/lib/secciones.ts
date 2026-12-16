@@ -4,8 +4,11 @@
  */
 export type Seccion = {
   href: string;
+  /** Nombre que lee la persona: dice lo que hace la sección. */
   titulo: string;
-  /** Frase corta que acompaña el nombre. */
+  /** Personaje nórdico de la sección; va en segundo plano. */
+  personaje: string;
+  /** Frase corta del mito, sin repetir el nombre del personaje. */
   epigrafe: string;
   /** Qué hace, en una o dos frases. */
   descripcion: string;
@@ -20,7 +23,8 @@ export const SECCIONES: Seccion[] = [
   {
     href: "/negocios",
     titulo: "Negocios",
-    epigrafe: "Verðandi, lo que es",
+    personaje: "Verðandi",
+    epigrafe: "Lo que es",
     descripcion:
       "Lo que se está tejiendo ahora: lleva cada oportunidad de etapa en etapa hasta ganarla.",
     mito: "Verðandi es la norna del presente: teje lo que está ocurriendo hoy, igual que tus negocios abiertos.",
@@ -30,8 +34,9 @@ export const SECCIONES: Seccion[] = [
   },
   {
     href: "/cuentas",
-    titulo: "Cuentas",
-    epigrafe: "Urðr, lo que fue",
+    titulo: "Clientes",
+    personaje: "Urðr",
+    epigrafe: "Lo que fue",
     descripcion:
       "La memoria de cada cliente: quién es, qué se habló y qué se vendió.",
     mito: "Urðr es la norna del pasado: guarda lo que ya sucedió, como la historia de cada cliente.",
@@ -41,7 +46,8 @@ export const SECCIONES: Seccion[] = [
   },
   {
     href: "/huginn",
-    titulo: "Huginn",
+    titulo: "Anotar",
+    personaje: "Huginn",
     epigrafe: "Lo que pasó, antes de que se olvide",
     descripcion:
       "Anota una llamada o reunión en segundos, desde el celular, con la fecha del próximo paso.",
@@ -52,18 +58,20 @@ export const SECCIONES: Seccion[] = [
   },
   {
     href: "/gjallarhorn",
-    titulo: "Gjallarhorn",
+    titulo: "Avisos",
+    personaje: "Gjallarhorn",
     epigrafe: "Lo que no puede esperar",
     descripcion:
       "Los avisos del día: seguimientos vencidos, cierres atrasados, cuentas sin contacto y negocios estancados.",
     mito: "Gjallarhorn es el cuerno que da la alarma: suena cuando algo no puede esperar.",
     cuando:
-      "Al empezar el día. El número junto al nombre en el menú cuenta cuántos avisos tienes pendientes.",
+      "Al empezar el día. El número junto a «Avisos» en el menú cuenta cuántos avisos tienes pendientes.",
     tono: "hover:border-brasa",
   },
   {
     href: "/skuld",
-    titulo: "Skuld",
+    titulo: "Pronóstico",
+    personaje: "Skuld",
     epigrafe: "Lo que será",
     descripcion:
       "Cuánto esperas vender en el período que elijas, según la probabilidad de cada negocio, frente a tu meta.",
@@ -74,7 +82,8 @@ export const SECCIONES: Seccion[] = [
   },
   {
     href: "/odin",
-    titulo: "Odín",
+    titulo: "Indicadores",
+    personaje: "Odín",
     epigrafe: "Todo lo ve",
     descripcion:
       "Cómo van tus ventas: conversión, ciclo de venta y ticket promedio, en el período que elijas.",
@@ -85,7 +94,8 @@ export const SECCIONES: Seccion[] = [
   },
   {
     href: "/bragi",
-    titulo: "Bragi",
+    titulo: "Cotizaciones",
+    personaje: "Bragi",
     epigrafe: "La palabra que cierra el trato",
     descripcion:
       "Cotizaciones en PDF con detalle e IVA, listas para enviar al cliente.",
@@ -96,13 +106,21 @@ export const SECCIONES: Seccion[] = [
   },
   {
     href: "/ratatoskr",
-    titulo: "Ratatoskr",
+    titulo: "Importar",
+    personaje: "Ratatoskr",
     epigrafe: "Lleva los datos de un mundo a otro",
     descripcion:
       "Importa tus clientes desde Excel o CSV, con vista previa antes de guardar.",
     mito: "Ratatoskr es la ardilla que corre por Yggdrasil llevando mensajes: aquí lleva tus datos del Excel al CRM.",
     cuando:
-      "Para cargar tu cartera de una vez. Las empresas y contactos que ya existen no se duplican ni se modifican.",
+      "Para cargar tu cartera de una vez desde un Excel. Las empresas y contactos que ya existen no se duplican ni se modifican.",
     tono: "hover:border-aurora-fuerte",
   },
 ];
+
+/** Título y línea del mito de una sección, listos para el encabezado de su página. */
+export function encabezadoDe(href: string) {
+  const s = SECCIONES.find((x) => x.href === href);
+  if (!s) throw new Error(`Sección desconocida: ${href}`);
+  return { titulo: s.titulo, epigrafe: `${s.personaje} · ${s.epigrafe}` };
+}
