@@ -8,18 +8,18 @@ oportunidades y pronóstico de ventas, pensado para un gerente comercial.
 
 ## Las ramas
 
-| Rama        | Mito                           | Qué hace                                         | Estado    |
-| ----------- | ------------------------------ | ------------------------------------------------ | --------- |
-| Heimdall    | Guardián del Bifröst           | Que solo entre quien corresponde                 | lista     |
-| Urðr        | Norna de lo que fue            | La memoria de cada cliente: historial y ventas   | lista     |
-| Verðandi    | Norna de lo que es             | Los negocios, de etapa en etapa                  | lista     |
-| Loki        | Embaucador que cambia de forma | Inventa clientes ficticios para probar y mostrar | lista     |
-| Huginn      | Cuervo del pensamiento         | Registro rápido de actividades desde el celular  | lista     |
-| Gjallarhorn | Cuerno de alerta               | Avisos: sin contacto, oportunidad estancada      | lista     |
-| Skuld       | Norna de lo que será           | Pronóstico de ventas contra la meta              | lista     |
-| Odín        | El que todo lo ve              | Panel de indicadores                             | lista     |
-| Bragi       | Dios de la palabra             | Cotizaciones y propuestas en PDF                 | lista     |
-| Ratatoskr   | Ardilla mensajera              | Importación de datos y conexión con correo       | pendiente |
+| Rama        | Mito                           | Qué hace                                         | Estado |
+| ----------- | ------------------------------ | ------------------------------------------------ | ------ |
+| Heimdall    | Guardián del Bifröst           | Que solo entre quien corresponde                 | lista  |
+| Urðr        | Norna de lo que fue            | La memoria de cada cliente: historial y ventas   | lista  |
+| Verðandi    | Norna de lo que es             | Los negocios, de etapa en etapa                  | lista  |
+| Loki        | Embaucador que cambia de forma | Inventa clientes ficticios para probar y mostrar | lista  |
+| Huginn      | Cuervo del pensamiento         | Registro rápido de actividades desde el celular  | lista  |
+| Gjallarhorn | Cuerno de alerta               | Avisos: sin contacto, oportunidad estancada      | lista  |
+| Skuld       | Norna de lo que será           | Pronóstico de ventas contra la meta              | lista  |
+| Odín        | El que todo lo ve              | Panel de indicadores                             | lista  |
+| Bragi       | Dios de la palabra             | Cotizaciones y propuestas en PDF                 | lista  |
+| Ratatoskr   | Ardilla mensajera              | Importación de clientes desde Excel o CSV        | lista  |
 
 El registro completo está en [RAMAS.md](RAMAS.md) y el glosario de personajes en
 [docs/mitologia.md](docs/mitologia.md).
@@ -33,6 +33,8 @@ El registro completo está en [RAMAS.md](RAMAS.md) y el glosario de personajes e
   oportunidades, cierre como ganada o perdida y reapertura.
 - **Bragi:** cotizaciones con líneas de detalle e IVA, numeración correlativa, estados
   y descarga en PDF con los datos y el logo de la empresa.
+- **Ratatoskr:** importación de empresas y contactos desde Excel o CSV, con elección de
+  columnas y vista previa; no duplica ni modifica lo que ya existe.
 - **Identidad "Aurora":** paleta de bosque y noche boreal, tipografía de saga y textos
   con aire de mito, sin símbolos.
 

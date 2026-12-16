@@ -57,6 +57,14 @@ const ACCESOS = [
       "Cotizaciones en PDF con detalle e IVA, listas para enviar al cliente.",
     tono: "hover:border-violeta-claro",
   },
+  {
+    href: "/ratatoskr",
+    titulo: "Ratatoskr",
+    epigrafe: "Lleva los datos de un mundo a otro",
+    descripcion:
+      "Importa tus clientes desde Excel o CSV, con vista previa antes de guardar.",
+    tono: "hover:border-aurora-fuerte",
+  },
 ];
 
 export default function Home() {

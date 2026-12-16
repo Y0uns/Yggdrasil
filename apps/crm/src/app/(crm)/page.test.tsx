@@ -4,7 +4,7 @@ import Home from "./page";
 
 afterEach(cleanup);
 
-test("muestra el nombre del CRM y los accesos a Negocios, Cuentas, Huginn, Gjallarhorn, Skuld, Odín y Bragi", () => {
+test("muestra el nombre del CRM y los accesos a Negocios, Cuentas, Huginn, Gjallarhorn, Skuld, Odín, Bragi y Ratatoskr", () => {
   render(<Home />);
   expect(screen.getByRole("heading", { name: "Yggdrasil" })).toBeDefined();
   expect(
@@ -28,4 +28,7 @@ test("muestra el nombre del CRM y los accesos a Negocios, Cuentas, Huginn, Gjall
   expect(screen.getByRole("link", { name: /Bragi/ }).getAttribute("href")).toBe(
     "/bragi",
   );
+  expect(
+    screen.getByRole("link", { name: /Ratatoskr/ }).getAttribute("href"),
+  ).toBe("/ratatoskr");
 });

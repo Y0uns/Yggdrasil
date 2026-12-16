@@ -12,3 +12,4 @@ Cada rama del CRM vive como un módulo aislado dentro de `src/modules/`:
 - `skuld`: metas y pronóstico de ventas
 - `odin`: indicadores de ventas
 - `bragi`: cotizaciones en PDF con detalle e IVA
+- `ratatoskr`: importación de empresas y contactos desde Excel o CSV
