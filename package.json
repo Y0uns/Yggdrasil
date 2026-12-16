@@ -1,6 +1,8 @@
 {
   "name": "@yggdrasil/root",
   "private": true,
+  "description": "Yggdrasil: un CRM liviano para gestión comercial, hecho de ramas pequeñas con nombres de la mitología nórdica.",
+  "license": "MIT",
   "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": ">=24"
