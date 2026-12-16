@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { EncabezadoPagina } from "@/componentes/encabezado-pagina";
+import { encabezadoDe } from "@/lib/secciones";
 import { botonPrimario } from "@/componentes/estilos";
 import { obtenerDb } from "@/db/client";
 import { requerirUsuario } from "@/modules/heimdall/servidor";
@@ -51,8 +52,7 @@ export default async function Negocios() {
   return (
     <main className="mx-auto flex w-full max-w-7xl flex-col gap-8 p-6">
       <EncabezadoPagina
-        titulo="Negocios"
-        epigrafe="Verðandi, lo que es"
+        {...encabezadoDe("/negocios")}
         descripcion="Lo que se está tejiendo ahora. Arrastra cada oportunidad de etapa en etapa hasta ganarla."
         acciones={
           <Link href="/negocios/nueva" className={botonPrimario}>

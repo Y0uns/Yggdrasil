@@ -13,3 +13,6 @@ Cada rama del CRM vive como un módulo aislado dentro de `src/modules/`:
 - `odin`: indicadores de ventas
 - `bragi`: cotizaciones en PDF con detalle e IVA
 - `ratatoskr`: importación de empresas y contactos desde Excel o CSV
+
+Las secciones del menú, la portada y la Guía se leen de `src/lib/secciones.ts`: para sumar una
+sección nueva, agrégala ahí.

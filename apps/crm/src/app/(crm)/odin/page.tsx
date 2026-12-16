@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { EncabezadoPagina } from "@/componentes/encabezado-pagina";
+import { encabezadoDe } from "@/lib/secciones";
 import { botonSecundario, entrada, panel } from "@/componentes/estilos";
 import { obtenerDb } from "@/db/client";
 import { requerirUsuario } from "@/modules/heimdall/servidor";
@@ -138,8 +139,7 @@ export default async function Odin({
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 p-6">
       <EncabezadoPagina
-        titulo="Odín"
-        epigrafe="Todo lo ve"
+        {...encabezadoDe("/odin")}
         descripcion="Cómo van tus ventas. Elige qué indicadores mirar y de qué período."
       />
 

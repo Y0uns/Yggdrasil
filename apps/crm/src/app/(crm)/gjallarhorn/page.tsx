@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { EncabezadoPagina } from "@/componentes/encabezado-pagina";
+import { encabezadoDe } from "@/lib/secciones";
 import { panel, subtitulo } from "@/componentes/estilos";
 import { obtenerDb } from "@/db/client";
 import { listarAlertas } from "@/modules/gjallarhorn/alertas";
@@ -76,8 +77,7 @@ export default async function Gjallarhorn() {
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-8 p-6">
       <EncabezadoPagina
-        titulo="Gjallarhorn"
-        epigrafe="Lo que no puede esperar"
+        {...encabezadoDe("/gjallarhorn")}
         descripcion="Cada aviso desaparece solo cuando resuelves su causa: anotas una actividad, mueves el negocio o cambias su fecha."
       />
 

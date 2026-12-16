@@ -1,4 +1,5 @@
 import { EncabezadoPagina } from "@/componentes/encabezado-pagina";
+import { encabezadoDe } from "@/lib/secciones";
 import { obtenerDb } from "@/db/client";
 import { requerirUsuario } from "@/modules/heimdall/servidor";
 import { listarCuentasParaRegistro } from "@/modules/huginn/consultas";
@@ -14,8 +15,7 @@ export default async function Huginn() {
   return (
     <main className="mx-auto flex w-full max-w-md flex-col gap-6 p-5">
       <EncabezadoPagina
-        titulo="Huginn"
-        epigrafe="Lo que pasó, antes de que se olvide"
+        {...encabezadoDe("/huginn")}
         descripcion="Una frase y la fecha del próximo paso. El resto se llena solo."
       />
       <FormularioRapido cuentas={cuentas} hoy={hoyEnChile()} />

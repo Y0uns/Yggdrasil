@@ -1,69 +1,34 @@
 import Link from "next/link";
+import { SECCIONES } from "@/lib/secciones";
 
-const ACCESOS = [
+const PRINCIPALES = [
   {
     href: "/negocios",
-    titulo: "Negocios",
-    epigrafe: "Verðandi, lo que es",
-    descripcion:
-      "Lo que se está tejiendo ahora: lleva cada oportunidad de etapa en etapa hasta ganarla.",
+    texto: "Ver mis negocios",
     tono: "hover:border-violeta",
-  },
-  {
-    href: "/cuentas",
-    titulo: "Cuentas",
-    epigrafe: "Urðr, lo que fue",
-    descripcion:
-      "La memoria de cada cliente: quién es, qué se habló y qué se vendió.",
-    tono: "hover:border-aurora",
-  },
-  {
-    href: "/huginn",
-    titulo: "Huginn",
-    epigrafe: "Lo que pasó, antes de que se olvide",
-    descripcion:
-      "Anota una llamada o reunión en segundos, desde el celular, con la fecha del próximo paso.",
-    tono: "hover:border-violeta-claro",
-  },
-  {
-    href: "/gjallarhorn",
-    titulo: "Gjallarhorn",
-    epigrafe: "Lo que no puede esperar",
-    descripcion:
-      "Los avisos del día: seguimientos vencidos, cierres atrasados, cuentas sin contacto y negocios estancados.",
-    tono: "hover:border-brasa",
-  },
-  {
-    href: "/skuld",
-    titulo: "Skuld",
-    epigrafe: "Lo que será",
-    descripcion:
-      "Cuánto esperas vender en el período que elijas, según la probabilidad de cada negocio, frente a tu meta.",
-    tono: "hover:border-violeta",
-  },
-  {
-    href: "/odin",
-    titulo: "Odín",
-    epigrafe: "Todo lo ve",
-    descripcion:
-      "Cómo van tus ventas: conversión, ciclo de venta y ticket promedio, en el período que elijas.",
-    tono: "hover:border-aurora-fuerte",
   },
   {
     href: "/bragi",
-    titulo: "Bragi",
-    epigrafe: "La palabra que cierra el trato",
-    descripcion:
-      "Cotizaciones en PDF con detalle e IVA, listas para enviar al cliente.",
+    texto: "Crear una cotización",
     tono: "hover:border-violeta-claro",
   },
   {
-    href: "/ratatoskr",
-    titulo: "Ratatoskr",
-    epigrafe: "Lleva los datos de un mundo a otro",
+    href: "/huginn",
+    texto: "Anotar lo que hablé",
+    tono: "hover:border-aurora",
+  },
+  { href: "/gjallarhorn", texto: "Ver mis avisos", tono: "hover:border-brasa" },
+];
+
+const MAS = [
+  ...SECCIONES.filter((s) =>
+    ["/cuentas", "/skuld", "/odin", "/ratatoskr"].includes(s.href),
+  ),
+  {
+    href: "/guia",
+    titulo: "Guía",
     descripcion:
-      "Importa tus clientes desde Excel o CSV, con vista previa antes de guardar.",
-    tono: "hover:border-aurora-fuerte",
+      "Qué es cada sección, para qué sirve y cuándo conviene usarla.",
   },
 ];
 
@@ -78,23 +43,45 @@ export default function Home() {
           El árbol donde se ordenan tus ventas.
         </p>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        {ACCESOS.map((acceso) => (
-          <Link
-            key={acceso.href}
-            href={acceso.href}
-            className={`group flex flex-col gap-2 rounded-2xl border border-borde bg-superficie p-6 transition ${acceso.tono}`}
-          >
-            <span className="font-titulo text-3xl font-semibold text-texto">
-              {acceso.titulo}
-            </span>
-            <span className="font-titulo text-lg italic text-aurora">
-              {acceso.epigrafe}
-            </span>
-            <span className="text-suave">{acceso.descripcion}</span>
-          </Link>
-        ))}
-      </div>
+
+      <section aria-labelledby="que-hacer" className="flex flex-col gap-4">
+        <h2
+          id="que-hacer"
+          className="font-titulo text-3xl font-semibold text-texto"
+        >
+          ¿Qué quieres hacer hoy?
+        </h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {PRINCIPALES.map((p) => (
+            <Link
+              key={p.href}
+              href={p.href}
+              className={`rounded-2xl border border-borde bg-superficie p-6 font-titulo text-2xl font-semibold text-texto transition ${p.tono}`}
+            >
+              {p.texto}
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="mas" className="flex flex-col gap-3">
+        <h2 id="mas" className="text-sm uppercase tracking-wide text-suave">
+          Y también
+        </h2>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {MAS.map((s) => (
+            <li key={s.href}>
+              <Link
+                href={s.href}
+                className="flex h-full flex-col gap-1 rounded-xl border border-borde bg-superficie p-4 transition hover:border-aurora"
+              >
+                <span className="font-medium text-texto">{s.titulo}</span>
+                <span className="text-sm text-suave">{s.descripcion}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }
