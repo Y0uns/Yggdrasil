@@ -18,6 +18,9 @@ import {
 import { FormularioOportunidad } from "@/modules/verdandi/componentes/formulario-oportunidad";
 import { FormularioPerdida } from "@/modules/verdandi/componentes/formulario-perdida";
 import { obtenerOportunidad } from "@/modules/verdandi/operaciones";
+import { nuevaCotizacion } from "@/modules/bragi/acciones";
+import { cotizacionesDeOportunidad } from "@/modules/bragi/operaciones";
+import { ESTADOS, numeroCotizacion } from "@/modules/bragi/textos";
 
 export default async function DetalleOportunidad({
   params,
@@ -28,6 +31,7 @@ export default async function DetalleOportunidad({
   const { id } = await params;
   const o = await obtenerOportunidad(obtenerDb(), id);
   if (!o) notFound();
+  const cotizaciones = await cotizacionesDeOportunidad(obtenerDb(), id);
 
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 p-6">
@@ -94,6 +98,42 @@ export default async function DetalleOportunidad({
           </form>
         </section>
       )}
+
+      <section className="flex max-w-xl flex-col gap-3 border-t border-borde pt-6">
+        <h2 className={subtitulo}>Cotizaciones</h2>
+        {cotizaciones.length === 0 ? (
+          <p className="text-sm text-suave">
+            Aún no hay cotizaciones de este negocio.
+          </p>
+        ) : (
+          <ul className="flex flex-col gap-2">
+            {cotizaciones.map((c) => (
+              <li key={c.id}>
+                <Link
+                  href={`/bragi/${c.id}`}
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-borde bg-superficie p-3 transition hover:border-aurora"
+                >
+                  <span>
+                    <span className="cifras text-suave">
+                      {numeroCotizacion(c.numero)}
+                    </span>{" "}
+                    {c.titulo}
+                  </span>
+                  <span className="cifras text-sm text-suave">
+                    {pesos(c.total)} ·{" "}
+                    {ESTADOS.find((e) => e.valor === c.estado)?.texto}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+        <form action={nuevaCotizacion.bind(null, id)}>
+          <button type="submit" className={botonSecundario}>
+            Nueva cotización
+          </button>
+        </form>
+      </section>
     </main>
   );
 }

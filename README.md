@@ -18,7 +18,7 @@ oportunidades y pronóstico de ventas, pensado para un gerente comercial.
 | Gjallarhorn | Cuerno de alerta               | Avisos: sin contacto, oportunidad estancada      | lista     |
 | Skuld       | Norna de lo que será           | Pronóstico de ventas contra la meta              | lista     |
 | Odín        | El que todo lo ve              | Panel de indicadores                             | lista     |
-| Bragi       | Dios de la palabra             | Cotizaciones y propuestas en PDF                 | pendiente |
+| Bragi       | Dios de la palabra             | Cotizaciones y propuestas en PDF                 | lista     |
 | Ratatoskr   | Ardilla mensajera              | Importación de datos y conexión con correo       | pendiente |
 
 El registro completo está en [RAMAS.md](RAMAS.md) y el glosario de personajes en
@@ -31,6 +31,8 @@ El registro completo está en [RAMAS.md](RAMAS.md) y el glosario de personajes e
   mezcla lo conversado con las ventas ganadas y perdidas.
 - **Verðandi:** tablero kanban de negocios por etapas, con arrastre, creación y edición de
   oportunidades, cierre como ganada o perdida y reapertura.
+- **Bragi:** cotizaciones con líneas de detalle e IVA, numeración correlativa, estados
+  y descarga en PDF con los datos y el logo de la empresa.
 - **Identidad "Aurora":** paleta de bosque y noche boreal, tipografía de saga y textos
   con aire de mito, sin símbolos.
 

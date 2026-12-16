@@ -3,7 +3,13 @@
 import { botonSecundario } from "@/componentes/estilos";
 
 /** Pide confirmación antes de enviar el formulario que lo contiene. */
-export function BotonBorrar({ pregunta }: { pregunta: string }) {
+export function BotonBorrar({
+  pregunta,
+  texto = "Borrar esta meta",
+}: {
+  pregunta: string;
+  texto?: string;
+}) {
   return (
     <button
       type="submit"
@@ -12,7 +18,7 @@ export function BotonBorrar({ pregunta }: { pregunta: string }) {
       }}
       className={`${botonSecundario} hover:border-brasa hover:text-brasa`}
     >
-      Borrar esta meta
+      {texto}
     </button>
   );
 }

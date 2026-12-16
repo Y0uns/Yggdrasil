@@ -205,3 +205,86 @@ export const metas = pgTable(
     check("metas_periodo", sql`${t.hasta} >= ${t.desde}`),
   ],
 ).enableRLS();
+
+export const estadoCotizacion = pgEnum("estado_cotizacion", [
+  "borrador",
+  "enviada",
+  "aceptada",
+  "rechazada",
+]);
+
+/** Los datos de la empresa que emite las cotizaciones (una fila por usuario). */
+export const datosEmpresa = pgTable("datos_empresa", {
+  id: id(),
+  nombre: text("nombre").notNull(),
+  rut: text("rut"),
+  direccion: text("direccion"),
+  telefono: text("telefono"),
+  correo: text("correo"),
+  // Logo en base64 (PNG o JPG, hasta 500 KB): evita sumar un servicio de archivos.
+  logoBase64: text("logo_base64"),
+  logoTipo: text("logo_tipo"),
+  duenoId: uuid("dueno_id")
+    .notNull()
+    .unique()
+    .references(() => usuarios.id),
+  creadoEn: creadoEn(),
+}).enableRLS();
+
+export const cotizaciones = pgTable(
+  "cotizaciones",
+  {
+    id: id(),
+    // Correlativo COT-0001, COT-0002…
+    numero: integer("numero").notNull().generatedAlwaysAsIdentity().unique(),
+    cuentaId: uuid("cuenta_id")
+      .notNull()
+      .references(() => cuentas.id),
+    contactoId: uuid("contacto_id"),
+    oportunidadId: uuid("oportunidad_id").notNull(),
+    titulo: text("titulo").notNull(),
+    fecha: date("fecha").notNull(),
+    validezDias: integer("validez_dias").notNull().default(15),
+    condiciones: text("condiciones"),
+    notas: text("notas"),
+    estado: estadoCotizacion("estado").notNull().default("borrador"),
+    duenoId: uuid("dueno_id")
+      .notNull()
+      .references(() => usuarios.id),
+    creadoEn: creadoEn(),
+  },
+  (t) => [
+    foreignKey({
+      name: "cotizaciones_contacto_misma_cuenta",
+      columns: [t.contactoId, t.cuentaId],
+      foreignColumns: [contactos.id, contactos.cuentaId],
+    }),
+    foreignKey({
+      name: "cotizaciones_oportunidad_misma_cuenta",
+      columns: [t.oportunidadId, t.cuentaId],
+      foreignColumns: [oportunidades.id, oportunidades.cuentaId],
+    }),
+    index("cotizaciones_oportunidad").on(t.oportunidadId),
+    check("cotizaciones_validez", sql`${t.validezDias} between 1 and 365`),
+  ],
+).enableRLS();
+
+export const lineasCotizacion = pgTable(
+  "lineas_cotizacion",
+  {
+    id: id(),
+    cotizacionId: uuid("cotizacion_id")
+      .notNull()
+      .references(() => cotizaciones.id, { onDelete: "cascade" }),
+    orden: integer("orden").notNull(),
+    descripcion: text("descripcion").notNull(),
+    cantidad: integer("cantidad").notNull(),
+    // Precio unitario neto, en pesos enteros.
+    precioUnitario: bigint("precio_unitario", { mode: "number" }).notNull(),
+  },
+  (t) => [
+    index("lineas_cotizacion_cotizacion").on(t.cotizacionId, t.orden),
+    check("lineas_cantidad", sql`${t.cantidad} between 1 and 100000`),
+    check("lineas_precio", sql`${t.precioUnitario} >= 0`),
+  ],
+).enableRLS();

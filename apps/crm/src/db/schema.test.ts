@@ -96,8 +96,11 @@ describe("modelo de datos", () => {
       [
         "actividades",
         "contactos",
+        "cotizaciones",
         "cuentas",
+        "datos_empresa",
         "etapas",
+        "lineas_cotizacion",
         "metas",
         "oportunidades",
         "usuarios",
