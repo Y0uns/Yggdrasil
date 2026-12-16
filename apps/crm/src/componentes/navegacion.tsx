@@ -2,16 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { SECCIONES } from "@/lib/secciones";
 
 const ENLACES = [
-  { href: "/negocios", texto: "Negocios" },
-  { href: "/cuentas", texto: "Cuentas" },
-  { href: "/huginn", texto: "Huginn" },
-  { href: "/gjallarhorn", texto: "Gjallarhorn" },
-  { href: "/skuld", texto: "Skuld" },
-  { href: "/odin", texto: "Odín" },
-  { href: "/bragi", texto: "Bragi" },
-  { href: "/ratatoskr", texto: "Ratatoskr" },
+  ...SECCIONES.map(({ href, titulo }) => ({ href, texto: titulo })),
+  { href: "/guia", texto: "Guía" },
 ];
 
 export function Navegacion({ alertas = 0 }: { alertas?: number }) {

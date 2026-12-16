@@ -1,69 +1,15 @@
 import Link from "next/link";
+import { SECCIONES } from "@/lib/secciones";
 
 const ACCESOS = [
+  ...SECCIONES,
   {
-    href: "/negocios",
-    titulo: "Negocios",
-    epigrafe: "Verðandi, lo que es",
+    href: "/guia",
+    titulo: "Guía",
+    epigrafe: "Para no perderse en el árbol",
     descripcion:
-      "Lo que se está tejiendo ahora: lleva cada oportunidad de etapa en etapa hasta ganarla.",
+      "Qué es cada sección, para qué sirve y cuándo conviene usarla.",
     tono: "hover:border-violeta",
-  },
-  {
-    href: "/cuentas",
-    titulo: "Cuentas",
-    epigrafe: "Urðr, lo que fue",
-    descripcion:
-      "La memoria de cada cliente: quién es, qué se habló y qué se vendió.",
-    tono: "hover:border-aurora",
-  },
-  {
-    href: "/huginn",
-    titulo: "Huginn",
-    epigrafe: "Lo que pasó, antes de que se olvide",
-    descripcion:
-      "Anota una llamada o reunión en segundos, desde el celular, con la fecha del próximo paso.",
-    tono: "hover:border-violeta-claro",
-  },
-  {
-    href: "/gjallarhorn",
-    titulo: "Gjallarhorn",
-    epigrafe: "Lo que no puede esperar",
-    descripcion:
-      "Los avisos del día: seguimientos vencidos, cierres atrasados, cuentas sin contacto y negocios estancados.",
-    tono: "hover:border-brasa",
-  },
-  {
-    href: "/skuld",
-    titulo: "Skuld",
-    epigrafe: "Lo que será",
-    descripcion:
-      "Cuánto esperas vender en el período que elijas, según la probabilidad de cada negocio, frente a tu meta.",
-    tono: "hover:border-violeta",
-  },
-  {
-    href: "/odin",
-    titulo: "Odín",
-    epigrafe: "Todo lo ve",
-    descripcion:
-      "Cómo van tus ventas: conversión, ciclo de venta y ticket promedio, en el período que elijas.",
-    tono: "hover:border-aurora-fuerte",
-  },
-  {
-    href: "/bragi",
-    titulo: "Bragi",
-    epigrafe: "La palabra que cierra el trato",
-    descripcion:
-      "Cotizaciones en PDF con detalle e IVA, listas para enviar al cliente.",
-    tono: "hover:border-violeta-claro",
-  },
-  {
-    href: "/ratatoskr",
-    titulo: "Ratatoskr",
-    epigrafe: "Lleva los datos de un mundo a otro",
-    descripcion:
-      "Importa tus clientes desde Excel o CSV, con vista previa antes de guardar.",
-    tono: "hover:border-aurora-fuerte",
   },
 ];
 

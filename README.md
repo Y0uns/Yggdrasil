@@ -35,6 +35,8 @@ El registro completo está en [RAMAS.md](RAMAS.md) y el glosario de personajes e
   y descarga en PDF con los datos y el logo de la empresa.
 - **Ratatoskr:** importación de empresas y contactos desde Excel o CSV, con elección de
   columnas y vista previa; no duplica ni modifica lo que ya existe.
+- **Guía:** una página dentro del CRM que explica qué es cada sección, cuándo usarla y
+  por qué lleva el nombre de su personaje.
 - **Identidad "Aurora":** paleta de bosque y noche boreal, tipografía de saga y textos
   con aire de mito, sin símbolos.
 
