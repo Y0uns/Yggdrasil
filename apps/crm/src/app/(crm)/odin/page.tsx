@@ -252,8 +252,10 @@ export default async function Odin({
           >
             <Grande>{Math.round(actual.conversion ?? 0)} %</Grande>
             <p className="cifras text-suave">
-              {actual.ganadas} ganados de {actual.cerradas} cerrados (
-              {actual.perdidas} perdidos)
+              {actual.ganadas} {actual.ganadas === 1 ? "ganado" : "ganados"} de{" "}
+              {actual.cerradas} {actual.cerradas === 1 ? "cerrado" : "cerrados"}{" "}
+              ({actual.perdidas}{" "}
+              {actual.perdidas === 1 ? "perdido" : "perdidos"})
             </p>
             <p className="cifras text-sm text-suave">
               En monto: {Math.round(actual.conversionMonto ?? 0)} % ·{" "}

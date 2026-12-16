@@ -17,7 +17,7 @@ oportunidades y pronóstico de ventas, pensado para un gerente comercial.
 | Huginn      | Cuervo del pensamiento         | Registro rápido de actividades desde el celular  | lista     |
 | Gjallarhorn | Cuerno de alerta               | Avisos: sin contacto, oportunidad estancada      | lista     |
 | Skuld       | Norna de lo que será           | Pronóstico de ventas contra la meta              | lista     |
-| Odín        | El que todo lo ve              | Panel de indicadores                             | pendiente |
+| Odín        | El que todo lo ve              | Panel de indicadores                             | lista     |
 | Bragi       | Dios de la palabra             | Cotizaciones y propuestas en PDF                 | pendiente |
 | Ratatoskr   | Ardilla mensajera              | Importación de datos y conexión con correo       | pendiente |
 
