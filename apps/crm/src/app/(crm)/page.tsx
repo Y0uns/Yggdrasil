@@ -41,6 +41,14 @@ const ACCESOS = [
       "Cuánto esperas vender en el período que elijas, según la probabilidad de cada negocio, frente a tu meta.",
     tono: "hover:border-violeta",
   },
+  {
+    href: "/odin",
+    titulo: "Odín",
+    epigrafe: "Todo lo ve",
+    descripcion:
+      "Cómo van tus ventas: conversión, ciclo de venta y ticket promedio, en el período que elijas.",
+    tono: "hover:border-aurora-fuerte",
+  },
 ];
 
 export default function Home() {

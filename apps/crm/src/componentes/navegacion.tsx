@@ -9,6 +9,7 @@ const ENLACES = [
   { href: "/huginn", texto: "Huginn" },
   { href: "/gjallarhorn", texto: "Gjallarhorn" },
   { href: "/skuld", texto: "Skuld" },
+  { href: "/odin", texto: "Odín" },
 ];
 
 export function Navegacion({ alertas = 0 }: { alertas?: number }) {

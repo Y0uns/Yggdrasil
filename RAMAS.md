@@ -11,3 +11,4 @@ Estados: `semilla` (idea) → `brote` (en desarrollo) → `rama` (MVP usable) �
 | Loki        | Embaucador que cambia de forma | Probar y mostrar el CRM sin clientes reales            | rama   | `apps/crm/src/modules/loki`        |
 | Gjallarhorn | Cuerno de alerta               | Que no se pase un seguimiento, un cierre ni un cliente | rama   | `apps/crm/src/modules/gjallarhorn` |
 | Skuld       | Norna de lo que será           | Saber cuánto se espera vender frente a la meta         | rama   | `apps/crm/src/modules/skuld`       |
+| Odín        | El que todo lo ve              | Ver cómo van las ventas: conversión, ciclo y ticket    | brote  | `apps/crm/src/modules/odin`        |
