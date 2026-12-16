@@ -1,4 +1,19 @@
 import { Faker, base, en, es } from "@faker-js/faker";
+import {
+  CARGOS,
+  CIUDADES,
+  FORMAS_SOCIETARIAS,
+  APELLIDOS,
+  NOMBRES_FEMENINOS,
+  NOMBRES_MASCULINOS,
+  NOTAS,
+  PREFIJOS,
+  RUBROS,
+  SERVICIOS,
+  SUFIJOS,
+  rutFicticio,
+  sinTildes,
+} from "./chile";
 import type {
   actividades,
   contactos,
@@ -24,36 +39,6 @@ export type OpcionesLoki = {
   ahora: Date;
 };
 
-const RUBROS = [
-  "Minería",
-  "Retail",
-  "Logística",
-  "Construcción",
-  "Alimentos",
-  "Salud",
-  "Educación",
-  "Tecnología",
-  "Agrícola",
-  "Energía",
-];
-const CIUDADES = [
-  "Santiago",
-  "Valparaíso",
-  "Concepción",
-  "Antofagasta",
-  "La Serena",
-  "Temuco",
-  "Puerto Montt",
-  "Rancagua",
-];
-const CARGOS = [
-  "Gerente General",
-  "Gerente de Operaciones",
-  "Jefe de Compras",
-  "Encargada de Abastecimiento",
-  "Director de Finanzas",
-  "Jefe de Proyectos",
-];
 const MOTIVOS_PERDIDA = [
   "Precio",
   "Eligió a la competencia",
@@ -77,6 +62,8 @@ const fecha = (d: Date) => d.toISOString().slice(0, 10);
 export function generarDatos(o: OpcionesLoki): DatosLoki {
   const f = new Faker({ locale: [es, en, base] });
   f.seed(o.semilla);
+  const digitos4 = () =>
+    String(f.number.int({ min: 0, max: 9999 })).padStart(4, "0");
   const desde = (dias: number) => new Date(o.ahora.getTime() + dias * DIA_MS);
   const etapasOrdenadas = [...o.etapas].sort((a, b) => a.orden - b.orden);
 
@@ -87,14 +74,34 @@ export function generarDatos(o: OpcionesLoki): DatosLoki {
     actividades: [],
   };
 
+  const nombresUsados = new Set<string>();
+  const rutsUsados = new Set<string>();
+  const unico = (usados: Set<string>, inventar: () => string) => {
+    let valor = inventar();
+    for (let intento = 0; usados.has(valor) && intento < 200; intento++) {
+      valor = inventar();
+    }
+    usados.add(valor);
+    return valor;
+  };
+
   for (let i = 0; i < o.cantidadCuentas; i++) {
     const cuentaId = f.string.uuid();
+    const rubro = f.helpers.arrayElement(RUBROS);
+    const nombreEmpresa = unico(
+      nombresUsados,
+      () =>
+        `${f.helpers.arrayElement(PREFIJOS[rubro])} ${f.helpers.arrayElement(SUFIJOS)} ${f.helpers.arrayElement(FORMAS_SOCIETARIAS)}`,
+    );
     datos.cuentas.push({
       id: cuentaId,
-      nombre: f.company.name(),
-      rubro: f.helpers.arrayElement(RUBROS),
+      nombre: nombreEmpresa,
+      rut: unico(rutsUsados, () => rutFicticio(() => f.number.float())),
+      rubro,
       ciudad: f.helpers.arrayElement(CIUDADES),
-      notas: f.helpers.maybe(() => f.lorem.sentence(), { probability: 0.4 }),
+      notas: f.helpers.maybe(() => f.helpers.arrayElement(NOTAS), {
+        probability: 0.4,
+      }),
       ficticio: true,
       duenoId: o.duenoId,
       creadoEn: desde(-f.number.int({ min: 30, max: 400 })),
@@ -102,23 +109,26 @@ export function generarDatos(o: OpcionesLoki): DatosLoki {
 
     const idsContactos: string[] = [];
     for (let c = f.number.int({ min: 1, max: 3 }); c > 0; c--) {
-      const nombre = f.person.firstName();
-      const apellido = f.person.lastName();
+      const esMujer = f.datatype.boolean();
+      const nombre = f.helpers.arrayElement(
+        esMujer ? NOMBRES_FEMENINOS : NOMBRES_MASCULINOS,
+      );
+      const apellido1 = f.helpers.arrayElement(APELLIDOS);
+      const apellido2 = f.helpers.arrayElement(APELLIDOS);
+      const cargo = f.helpers.arrayElement(CARGOS);
       const id = f.string.uuid();
       idsContactos.push(id);
       datos.contactos.push({
         id,
         cuentaId,
-        nombre: `${nombre} ${apellido}`,
-        cargo: f.helpers.arrayElement(CARGOS),
-        correo: f.internet
-          .email({
-            firstName: nombre,
-            lastName: apellido,
-            provider: "example.com",
-          })
-          .toLowerCase(),
-        telefono: f.phone.number(),
+        nombre: `${nombre} ${apellido1} ${apellido2}`,
+        cargo: esMujer ? cargo.femenino : cargo.masculino,
+        correo:
+          `${sinTildes(nombre)}.${sinTildes(apellido1)}@example.com`.toLowerCase(),
+        telefono: f.helpers.weightedArrayElement([
+          { weight: 7, value: `+56 9 0000 ${digitos4()}` },
+          { weight: 3, value: `+56 2 2000 ${digitos4()}` },
+        ]),
       });
     }
 
@@ -127,6 +137,7 @@ export function generarDatos(o: OpcionesLoki): DatosLoki {
       const id = f.string.uuid();
       idsOportunidades.push(id);
       const etapa = f.helpers.arrayElement(etapasOrdenadas);
+      const servicio = f.helpers.arrayElement(SERVICIOS);
       const diasDesdeCreacion = f.number.int({ min: 5, max: 200 });
       const suerte = f.number.float();
       const estado =
@@ -135,8 +146,13 @@ export function generarDatos(o: OpcionesLoki): DatosLoki {
         id,
         cuentaId,
         contactoId: f.helpers.arrayElement(idsContactos),
-        titulo: `${f.commerce.productName()} para ${datos.cuentas[i].nombre}`,
-        monto: f.number.int({ min: 5, max: 400 }) * 100_000,
+        // Con guion, porque varios servicios ya llevan «para» ("Capacitación para equipos de venta").
+        titulo: `${servicio.nombre} – ${nombreEmpresa}`,
+        monto:
+          f.number.int({
+            min: servicio.min / 100_000,
+            max: servicio.max / 100_000,
+          }) * 100_000,
         etapaId: etapa.id,
         probabilidad:
           estado === "ganada"

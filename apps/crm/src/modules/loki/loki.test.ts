@@ -4,6 +4,15 @@ import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
 import { beforeEach, describe, expect, test } from "vitest";
 import * as schema from "../../db/schema";
+import {
+  APELLIDOS,
+  CARGOS,
+  CIUDADES,
+  NOMBRES_FEMENINOS,
+  NOMBRES_MASCULINOS,
+  SERVICIOS,
+  esRutValido,
+} from "./chile";
 import { generarDatos, type EtapaRef } from "./generar";
 import { limpiarFicticios, sembrar, verificarSiembra } from "./sembrar";
 
@@ -108,6 +117,65 @@ describe("generarDatos", () => {
         expect(o.cerradaEn!.getTime()).toBeLessThanOrEqual(AHORA.getTime());
       }
     }
+  });
+
+  test("las empresas son chilenas: forma societaria local, ciudad chilena y RUT ficticio", () => {
+    const { cuentas } = generar(5, 60);
+    for (const c of cuentas) {
+      expect(c.nombre).toMatch(/ (SpA|Ltda\.|S\.A\.|EIRL)$/);
+      expect(c.nombre).not.toMatch(/S\.L\.|S\.A\.U|GmbH|Inc/);
+      expect(CIUDADES).toContain(c.ciudad);
+      expect(c.rut).toMatch(/^7[6-9]\.\d{3}\.\d{3}-[0-9K]$/);
+      // Con dígito verificador incorrecto, el RUT no puede ser de una empresa real.
+      expect(esRutValido(c.rut!)).toBe(false);
+    }
+    expect(new Set(cuentas.map((c) => c.nombre)).size).toBe(cuentas.length);
+    expect(new Set(cuentas.map((c) => c.rut)).size).toBe(cuentas.length);
+  });
+
+  test("los contactos tienen nombre y dos apellidos comunes en Chile, cargo coherente y teléfono chileno", () => {
+    const { contactos } = generar(5, 60);
+    const nombres = new Set([...NOMBRES_MASCULINOS, ...NOMBRES_FEMENINOS]);
+    for (const c of contactos) {
+      const [nombre, ap1, ap2, ...resto] = c.nombre.split(" ");
+      expect(resto).toEqual([]);
+      expect(nombres.has(nombre)).toBe(true);
+      expect(APELLIDOS).toContain(ap1);
+      expect(APELLIDOS).toContain(ap2);
+      expect(c.correo).toMatch(/^[a-z]+\.[a-z]+@example\.com$/);
+      expect(c.telefono).toMatch(/^\+56 (9 0000|2 2000) \d{4}$/);
+      const par = CARGOS.find(
+        (p) => p.masculino === c.cargo || p.femenino === c.cargo,
+      );
+      expect(par).toBeDefined();
+      const esMujer = NOMBRES_FEMENINOS.includes(nombre);
+      expect(c.cargo).toBe(esMujer ? par!.femenino : par!.masculino);
+    }
+  });
+
+  test("los negocios son servicios B2B con monto acorde y título «servicio – empresa» sin «para» repetido", () => {
+    const { oportunidades, cuentas } = generar(5, 60);
+    const nombreDe = new Map(cuentas.map((c) => [c.id, c.nombre]));
+    expect(oportunidades.length).toBeGreaterThan(20);
+    for (const o of oportunidades) {
+      const servicio = SERVICIOS.find(
+        (s) => o.titulo === `${s.nombre} – ${nombreDe.get(o.cuentaId)}`,
+      );
+      expect(servicio, o.titulo).toBeDefined();
+      expect(o.titulo.match(/ para /g)?.length ?? 0).toBeLessThanOrEqual(1);
+      expect(o.monto!).toBeGreaterThanOrEqual(servicio!.min);
+      expect(o.monto!).toBeLessThanOrEqual(servicio!.max);
+      expect(o.monto! % 100_000).toBe(0);
+    }
+  });
+
+  test("las notas están en español y no hay texto de relleno en latín", () => {
+    const notas = generar(5, 60)
+      .cuentas.map((c) => c.notas)
+      .filter(Boolean);
+    expect(notas.length).toBeGreaterThan(0);
+    for (const n of notas)
+      expect(n).not.toMatch(/lorem|ipsum|\b(ut|et|quia)\b/i);
   });
 
   test("hay oportunidades abiertas con cierre vencido, para probar alertas", () => {
